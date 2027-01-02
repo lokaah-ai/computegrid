@@ -4,7 +4,7 @@
 
 ## Before installing
 
-Use an agent CLI that can load a local plugin and run provider tools. The private alpha needs Git access to `lokaah-ai/computegrid`. If an installer says “repository not found”, try `git ls-remote https://github.com/lokaah-ai/computegrid.git HEAD` in the same terminal. If that fails, sign in to GitHub with access to the organization. Keep keys and tokens out of chat.
+Install Git and an agent CLI that can load plugins and run provider tools. ComputeGrid is public, so you can install it without a GitHub account. If the installer cannot reach the repository, try `git ls-remote https://github.com/lokaah-ai/computegrid.git HEAD` in the same terminal. Keep keys and tokens out of chat.
 
 Use [the install line for your agent](../README.md#install) once. No separate service, compiler or Node installation is required by ComputeGrid. Your agent and providers may have their own prerequisites.
 
@@ -20,7 +20,7 @@ Each installation should expose one ComputeGrid skill. A client may qualify its 
 
 ## What we tested
 
-All three install lines worked from a clean home with private Git access. Each client loaded a single ComputeGrid skill. We then asked each agent to retrieve the CPU logs from [the live experiment](experiment/README.md) and compare them with the saved GPU output.
+We tested all three install lines in a clean home directory. Each client loaded a single ComputeGrid skill. We then asked each agent to retrieve the CPU logs from [the live experiment](experiment/README.md) and compare them with the saved GPU output.
 
 | Agent | Result |
 | --- | --- |

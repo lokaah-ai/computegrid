@@ -17,7 +17,7 @@ We ran this comparison on Hugging Face and Modal. **Both machines made the same 
 
 ## Install
 
-Choose your agent and paste **one line** into a terminal. You need its CLI and Git read access to this private repository. Only the providers you use need accounts and tools. [Setup and upgrades](docs/setup.md)
+Choose your agent and paste **one line** into a terminal. You need Git and your agent’s CLI. Only the providers you use need accounts and tools. [Setup and upgrades](docs/setup.md)
 
 **Codex** registers the marketplace, then installs the plugin.
 

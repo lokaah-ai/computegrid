@@ -1,6 +1,6 @@
 {
   "name": "computegrid",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "Find compute across eight cloud providers, plan experiments within your limits and verify parallel runs.",
   "author": {
     "name": "Lokaah AI",

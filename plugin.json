@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "computegrid",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "Find compute across eight cloud providers, plan experiments within your limits and verify parallel runs.",
   "author": { "name": "Lokaah AI", "url": "https://github.com/lokaah-ai" },
   "repository": "https://github.com/lokaah-ai/computegrid",
@@ -22,7 +22,7 @@
           "Use ComputeGrid to plan a CPU and GPU comparison for train.py. Stop before submitting.",
           "Use ComputeGrid to review my saved run offline and check whether both jobs stopped."
         ],
-        "brandColor": "#C451EF",
+        "brandColor": "#6D28D9",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }

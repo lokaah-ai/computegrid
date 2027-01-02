@@ -18,6 +18,6 @@ ComputeGrid uses the [Apache 2.0 license](../LICENSE). The provider guides retai
 
 ## Artwork
 
-The ComputeGrid banner and icon use the project's original artwork. The experiment replay uses the recorded results. Provider marks identify their respective services. Their owners retain all rights to the marks. Inclusion implies no endorsement.
+ComputeGrid uses royal violet (`#6D28D9`) as its primary color. The [banner](media/banner.png), [plugin icon](../assets/icon.svg) and [social preview](media/social-preview.jpg) feature the same four monitor characters. The experiment replay uses the recorded results. Provider marks identify their respective services. Their owners retain all rights to the marks. Inclusion implies no endorsement.
 
 The provider table uses assets from [Hugging Face](https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg), [Modal](https://modal.com/brand/modal-mark.svg), [Kaggle](https://www.kaggle.com/static/images/kaggle-k-gradient-192.png), [Colab](https://colab.research.google.com/img/colab_favicon_256px.png), [Lightning AI](https://lightning.ai/favicon/apple-touch-icon.png), [Nebius](https://nebius.com/favicon/favicon-96x96.png), [Baseten](https://www.datocms-assets.com/104802/1792619555-favicon.png) and [RunPod](https://cdn.prod.website-files.com/69ce570adca53340abab8376/69e08b4ced16e020149fc61d_favicon_www_runpod_io_256x256.png).

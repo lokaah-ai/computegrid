@@ -1,39 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">ComputeGrid’s Grid Gang</title>
-  <rect width="128" height="128" rx="22" fill="#c451ef"/>
-  <g stroke="#110e12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <!-- The four tiles share a single silhouette. -->
-    <path fill="#110e12" d="M20 10Q35 9 55 10Q64 10 64 20L65 56Q65 64 55 65H19Q10 65 10 55L9 22Q9 11 20 10Z"/>
-    <path fill="#ffe20b" d="M74 10L107 9Q117 9 118 19L119 54Q119 64 110 64L74 65Q64 65 64 56L63 21Q63 11 74 10Z"/>
-    <path fill="#2ce5aa" d="M20 64L55 63Q64 63 64 73L65 108Q65 118 55 118H20Q9 118 9 108L10 74Q10 64 20 64Z"/>
-    <path fill="#ff5015" d="M75 64L108 64Q117 64 118 74L119 108Q119 119 108 119L74 118Q64 118 64 109L63 74Q63 64 75 64Z"/>
-    <!-- Side-eye -->
-    <g fill="#ffedc2" stroke="none">
-      <path d="M19 34L39 36C39 52 16 58 19 34ZM40 36L56 28C64 46 44 52 40 36Z"/>
-      <path d="M15 30Q15 28 19 28L38 30L37 26L41 31L55 23L58 24L41 34Z"/>
+  <title id="title">ComputeGrid’s four monitors</title>
+  <rect width="128" height="128" rx="22" fill="#6D28D9"/>
+  <g transform="rotate(-5 64 64)" fill="#110E12" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id="monitor">
+        <rect width="54" height="49" rx="11" fill="currentColor" stroke="#110E12" stroke-width="3.5"/>
+        <rect x="4" y="4" width="46" height="36" rx="8"/>
+        <circle cx="43" cy="44" r="2.4"/>
+      </g>
+    </defs>
+    <g transform="translate(10 14)">
+      <use href="#monitor" color="#FFDC19"/>
+      <g fill="#FFF0C9">
+        <ellipse cx="18" cy="23" rx="8" ry="11"/>
+        <ellipse cx="36" cy="23" rx="8" ry="11"/>
+      </g>
+      <ellipse cx="23" cy="23" rx="3.8" ry="6"/>
+      <ellipse cx="41" cy="23" rx="3.8" ry="6"/>
     </g>
-    <g fill="#110e12" stroke="none">
-      <ellipse cx="34" cy="37" rx="5.6" ry="6.4"/>
-      <ellipse cx="54" cy="32" rx="5" ry="6"/>
+    <g transform="translate(65 14)">
+      <use href="#monitor" color="#46E7AC"/>
+      <path d="M10 26Q17 5 26 25M28 25Q37 5 44 26" fill="none" stroke="#FFF0C9" stroke-width="4.6"/>
     </g>
-    <!-- Wide awake -->
-    <g fill="#ffedc2" stroke-width="3.2">
-      <ellipse cx="84" cy="39" rx="10.5" ry="15.6"/>
-      <ellipse cx="104" cy="37" rx="10" ry="15.6"/>
+    <g transform="translate(10 65)">
+      <use href="#monitor" color="#88858A"/>
+      <path fill="#FFF0C9" d="M10 17L27 21C27 38 8 37 10 17ZM28 21L43 14C49 31 32 37 28 21Z"/>
+      <path d="M10 13L27 17L43 9" stroke="#FFF0C9" stroke-width="2.5" fill="none"/>
+      <ellipse cx="23" cy="22" rx="4" ry="5.5"/>
+      <ellipse cx="40" cy="18" rx="3.8" ry="5"/>
     </g>
-    <path d="M72 23Q78 10 87 18M98 16Q105 10 111 19" fill="none" stroke-width="3.3"/>
-    <g fill="#110e12" stroke="none">
-      <ellipse cx="90" cy="38" rx="5" ry="9"/>
-      <ellipse cx="110" cy="36" rx="5" ry="9"/>
-    </g>
-    <!-- Grinning -->
-    <path d="M18 98C17 77 29 67 39 93C45 70 58 72 58 96Q48 86 39 99Q28 90 18 98Z" fill="#2ce5aa" stroke-width="3.5"/>
-    <!-- Determined -->
-    <path fill="#ffedc2" d="M72 83L95 86C97 106 69 112 72 83ZM95 86L111 77C118 99 98 104 95 86Z"/>
-    <path fill="none" d="M69 82L94 86L108 71M90 81L94 86"/>
-    <g fill="#110e12" stroke="none">
-      <ellipse cx="89" cy="89" rx="6" ry="7"/>
-      <ellipse cx="108" cy="84" rx="5.3" ry="7"/>
+    <g transform="translate(65 65)">
+      <use href="#monitor" color="#FF670E"/>
+      <path fill="#FFF0C9" d="M10 14L26 22C25 39 7 36 10 14ZM28 22L44 14C47 36 29 39 28 22Z"/>
+      <path d="M10 10L27 18L44 10" stroke="#FFF0C9" stroke-width="2.5" fill="none"/>
+      <ellipse cx="22" cy="22" rx="4" ry="5.5"/>
+      <ellipse cx="40" cy="20" rx="3.8" ry="5.2"/>
     </g>
   </g>
 </svg>

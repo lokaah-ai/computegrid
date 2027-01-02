@@ -23,9 +23,25 @@ Your agent can also check Hugging Face, Lightning AI, Nebius, Baseten and RunPod
 
 You can [explore a real experiment](#live-experiment) without installing anything or signing into a cloud provider.
 
-Choose your agent to get its one-line install command. You’ll need Git and your agent’s CLI.
+With Git and your agent’s CLI installed, run the command for your agent.
 
-**[Codex](docs/setup.md#codex)** · **[Claude Code](docs/setup.md#claude-code)** · **[Cursor CLI](docs/setup.md#cursor-cli)**
+**Codex**
+
+```sh
+codex plugin marketplace add https://github.com/lokaah-ai/computegrid.git && codex plugin add computegrid@lokaah-ai
+```
+
+**Claude Code**
+
+```sh
+claude plugin install computegrid --marketplace https://github.com/lokaah-ai/computegrid.git
+```
+
+**Cursor CLI** · We tested the Grok Build version of `cursor-agent`. [Review what you’re installing](docs/setup.md#cursor-cli) before using `--trust`.
+
+```sh
+cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git --trust
+```
 
 We verified installation on all three. A model usage limit interrupted Cursor’s live check.
 

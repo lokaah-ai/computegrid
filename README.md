@@ -1,10 +1,10 @@
 # ComputeGrid Cloud
 
-One agent skill for comparing experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal, Nebius, Lightning AI, Baseten, RunPod and Prime Intellect.
+One agent skill for running independent experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal, Nebius, Lightning AI, Baseten and RunPod.
 
 Give the agent a question, a trusted workload and a spending limit. It uses your existing provider sign-ins and saves a private note with the results and any resources still running.
 
-[Read the skill](SKILL.md) · [Why it works this way](PHILOSOPHY.md)
+[Read the skill](SKILL.md) · [Provider versions](providers/versions.json) · [Why it works this way](PHILOSOPHY.md)
 
 ## Try it without installing the skill
 
@@ -12,9 +12,9 @@ Open this folder with your coding agent. Start with a plan.
 
 > Read SKILL.md. Which providers can I use with my existing accounts? Check hardware, costs and limits. Report anything you can’t verify. Don’t sign me in, upload files or launch jobs.
 
-You only need tools and accounts for the providers you choose. The skill links to each provider’s instructions. A listed provider still needs an eligible account and funding for the specific workload.
+Keep the whole folder together. The agent reads the providers’ own instructions from [providers/](providers/) on demand. You only need tools, accounts and funding for the providers you use. You can read the skills offline. Checking capacity, pricing and account access still needs a live connection.
 
-On Nebius, use [Token Factory](https://docs.tokenfactory.nebius.com/ai-models-inference/playground) for hosted model calls and [Serverless Jobs](https://github.com/nebius/skills/blob/main/skills/nebius-serverless-jobs/SKILL.md) for CPU or GPU containers. Check funding for each separately. A Token Factory balance alone cannot establish that a GPU job is covered.
+On Nebius, use [Token Factory](providers/nebius/token-factory/SKILL.md) for hosted model calls through the Nebius Physical AI workbench and [Serverless Jobs](providers/nebius/cloud/nebius-serverless-jobs/SKILL.md) for CPU and GPU containers. Check funding for each separately.
 
 ## Use it in other projects
 
@@ -29,6 +29,16 @@ grep -qx 'name: computegrid-cloud' SKILL.md &&
 ```
 
 Open a fresh session in your workload folder. Name `$computegrid-cloud` directly. To uninstall, remove only the link you created.
+
+## Maintain provider versions
+
+[versions.json](providers/versions.json) records each source, release or Git revision, license and Git tree. Each key names a folder under `providers/`. The `paths` map goes from upstream paths to their local destinations. A dot means the top of that copy.
+
+Keep ComputeGrid decisions in [SKILL.md](SKILL.md). Keep provider files unchanged, including licenses, examples and helpers. Upgrading a CLI leaves these copies in place. Modal’s optional documentation download and the wider [Nebius workbench documentation](https://github.com/nebius/nebius-physical-ai/tree/b6c6f87b546a7eceb6c2cf8dd46b2eed8b8e9ff2/docs) are external. Follow links beyond the bundled Token Factory guides from that revision.
+
+To update one provider, choose a compatible upstream commit and review the changes. Rebuild just that folder from the mapped files so deleted files disappear too. Compare the copy with the originals and check its links. Stage the replacement, update its version entry and commit both together. Git retains earlier versions.
+
+For example, after staging Kaggle, get its new `tree` value with `git rev-parse "$(git write-tree):providers/kaggle"`. Compare `git rev-parse HEAD:providers/kaggle` with the recorded `tree` to check the committed copy. Run `git status --short -- providers/kaggle` to see local edits.
 
 ## Run a study
 

@@ -1,0 +1,122 @@
+{
+  "kaggle": {
+    "repository": "https://github.com/Kaggle/kaggle-cli",
+    "version": "v2.2.5",
+    "commit": "5da4593737d65353ff35ce402ff2e918c2c780f3",
+    "license": "Apache-2.0",
+    "paths": {
+      "skills": ".",
+      "LICENSE.txt": "LICENSE.txt"
+    },
+    "tree": "ea75075a040689408b3a5a531a9eabfff7a194b1"
+  },
+  "colab": {
+    "repository": "https://github.com/googlecolab/google-colab-cli",
+    "version": "v0.8.1",
+    "commit": "e8c602a92302388b72ee2af14549ece191826757",
+    "license": "Apache-2.0",
+    "paths": {
+      "skills/colab-operator": ".",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "5d3fb2d48436253ca80cfaac71fd54d1957da68c"
+  },
+  "huggingface": {
+    "repository": "https://github.com/huggingface/skills",
+    "version": "huggingface_hub v2.6.0",
+    "commit": "8ab9f63527603e0422cbc81aa275a1c11dcffa64",
+    "license": "Apache-2.0",
+    "paths": {
+      "skills/hf-cli": ".",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "2a13180eab5cb45c6b737bfd38047fc3c5b2ee28"
+  },
+  "modal": {
+    "repository": "https://github.com/modal-labs/modal-client",
+    "version": "py/v1.7.1",
+    "commit": "46a75e04605bb12e51428b14e3d591f53c45821e",
+    "license": "Apache-2.0",
+    "paths": {
+      "py/modal/skills/modal": ".",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "91df176a1b4c621be44aedb30ffe8dfdd012066f"
+  },
+  "lightning": {
+    "repository": "https://github.com/Lightning-AI/skills",
+    "version": "v1.2.0",
+    "commit": "01854ece2b9a26a4d27627cba3b8db8bfda3a06d",
+    "license": "Apache-2.0",
+    "paths": {
+      "lightning-jobs": "lightning-jobs",
+      "lightning-studios": "lightning-studios",
+      "lightning-cost-estimation": "lightning-cost-estimation",
+      "lightning-billing": "lightning-billing",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "bdad9dc29e5062b53ce1c9e55d0dd671d1ced307"
+  },
+  "baseten": {
+    "repository": "https://github.com/basetenlabs/baseten-skills",
+    "version": "git-4b154a4cdf0f",
+    "commit": "4b154a4cdf0ffbef700498429f76152d221459c5",
+    "license": "MIT",
+    "paths": {
+      "skills/baseten": ".",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "caf568a9abaf49092ba08e4f17e6620b133231c3"
+  },
+  "runpod": {
+    "repository": "https://github.com/runpod/runpod-plugins-official",
+    "version": "v2.6.1",
+    "commit": "0758cda39a2e5e9bdb5a6fe438433bcfc8c15e37",
+    "license": "Apache-2.0",
+    "paths": {
+      "plugins/runpod/skills": ".",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "4bd25a8d420f417012279a4b7db60df0a5515514"
+  },
+  "nebius/cloud": {
+    "repository": "https://github.com/nebius/skills",
+    "version": "0.1.0",
+    "commit": "d766bf2b0830e3273a9600daa16073b32114b494",
+    "license": "Apache-2.0",
+    "paths": {
+      "skills": ".",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "4b26dee0a7f7ce094d45fdb1ce89bf294c1b9d80"
+  },
+  "nebius/token-factory": {
+    "repository": "https://github.com/nebius/nebius-physical-ai",
+    "version": "git-b6c6f87b546a",
+    "commit": "b6c6f87b546a7eceb6c2cf8dd46b2eed8b8e9ff2",
+    "license": "Apache-2.0",
+    "paths": {
+      "skills/tools/token-factory": ".",
+      "docs/workbench/token-factory-deprecation-verification.md": "docs/workbench/token-factory-deprecation-verification.md",
+      "docs/workbench/token-factory-key.md": "docs/workbench/token-factory-key.md",
+      "docs/workbench/token-factory-robot-sdg.md": "docs/workbench/token-factory-robot-sdg.md",
+      "docs/workbench/token-factory-sdg.md": "docs/workbench/token-factory-sdg.md",
+      "docs/workbench/token-factory.md": "docs/workbench/token-factory.md",
+      "workflows/testing/token-factory-batch-generate.yaml": "workflows/testing/token-factory-batch-generate.yaml",
+      "workflows/testing/token-factory-caption.yaml": "workflows/testing/token-factory-caption.yaml",
+      "workflows/testing/token-factory-cosmos-reason.yaml": "workflows/testing/token-factory-cosmos-reason.yaml",
+      "workflows/testing/token-factory-gate-loop.yaml": "workflows/testing/token-factory-gate-loop.yaml",
+      "workflows/testing/token-factory-generate.yaml": "workflows/testing/token-factory-generate.yaml",
+      "workflows/testing/token-factory-parallel-fanout.yaml": "workflows/testing/token-factory-parallel-fanout.yaml",
+      "workflows/testing/token-factory-robot-sdg.yaml": "workflows/testing/token-factory-robot-sdg.yaml",
+      "workflows/testing/token-factory-sdg.yaml": "workflows/testing/token-factory-sdg.yaml",
+      "workflows/testing/tokenfactory-cosmos-gate.yaml": "workflows/testing/tokenfactory-cosmos-gate.yaml",
+      "workflows/testing/tokenfactory-rollout-judge.yaml": "workflows/testing/tokenfactory-rollout-judge.yaml",
+      "workflows/testing/tokenfactory-scene-to-rollout-judge.yaml": "workflows/testing/tokenfactory-scene-to-rollout-judge.yaml",
+      "workflows/testing/tokenfactory-train-triage.yaml": "workflows/testing/tokenfactory-train-triage.yaml",
+      "workflows/testing/vlm-eval-token-factory.yaml": "workflows/testing/vlm-eval-token-factory.yaml",
+      "LICENSE": "LICENSE"
+    },
+    "tree": "27a84a6b0e84f61992c84f9a643aad3af12d2a0c"
+  }
+}

@@ -1,6 +1,6 @@
 # ComputeGrid Cloud
 
-One agent skill for comparing experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal and Nebius.
+One agent skill for comparing experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal, Nebius, Lightning AI, Baseten, RunPod and Prime Intellect.
 
 Give the agent a question, a trusted workload and a spending limit. It uses your existing provider sign-ins and saves a private note with the results and any resources still running.
 
@@ -12,7 +12,7 @@ Open this folder with your coding agent. Start with a plan.
 
 > Read SKILL.md. Which providers can I use with my existing accounts? Check hardware, costs and limits. Report anything you can’t verify. Don’t sign me in, upload files or launch jobs.
 
-You only need tools and accounts for the providers you choose. The skill links to each provider’s instructions.
+You only need tools and accounts for the providers you choose. The skill links to each provider’s instructions. A listed provider still needs an eligible account and funding for the specific workload.
 
 On Nebius, use [Token Factory](https://docs.tokenfactory.nebius.com/ai-models-inference/playground) for hosted model calls and [Serverless Jobs](https://github.com/nebius/skills/blob/main/skills/nebius-serverless-jobs/SKILL.md) for CPU or GPU containers. Check funding for each separately. A Token Factory balance alone cannot establish that a GPU job is covered.
 
@@ -43,6 +43,8 @@ Later, give the agent the saved note and outputs.
 ## What we verified
 
 A Kaggle CPU and a Colab Tesla T4 ran the same handwritten digit classifier. Both got 253 of 297 images right and made the same 44 mistakes. A second agent repeated the live comparison and confirmed both runs ended.
+
+A free Lightning AI CPU Studio matched all 297 predictions. The Lightning CLI could inspect and stop the Studio. Its command and file requests were denied, so the test ran in the signed-in Studio editor. We verified the saved results and confirmed the Studio stopped.
 
 ## Limits
 

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "computegrid",
+  "version": "0.1.0-alpha.3",
+  "description": "Find compute across eight cloud providers, plan experiments within your limits and verify parallel runs.",
+  "author": { "name": "Lokaah AI", "url": "https://github.com/lokaah-ai" },
+  "repository": "https://github.com/lokaah-ai/computegrid",
+  "license": "Apache-2.0",
+  "keywords": ["agent-skills", "gpu", "cloud-computing", "machine-learning", "experiments"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ComputeGrid",
+        "shortDescription": "Use the compute you already have.",
+        "longDescription": "Check existing cloud accounts and credits. Compare CPU and GPU options, run approved trials in parallel, then verify results and shutdown.",
+        "developerName": "Lokaah AI",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://github.com/lokaah-ai/computegrid",
+        "defaultPrompt": [
+          "Use ComputeGrid",
+          "Use ComputeGrid to plan a CPU and GPU comparison for train.py. Stop before submitting.",
+          "Use ComputeGrid to review my saved run offline and check whether both jobs stopped."
+        ],
+        "brandColor": "#C451EF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Why ComputeGrid Cloud exists
+# Why ComputeGrid exists
 
 A researcher should be able to ask one agent to compare trials across cloud accounts they already use and come back later to check the results.
 

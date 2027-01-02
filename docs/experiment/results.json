@@ -1,0 +1,44 @@
+{
+  "task": "Nearest-centroid classification of scikit-learn digits",
+  "source": "scikit-learn 1.7.2 load_digits",
+  "train_examples": 1500,
+  "test_examples": 297,
+  "program_sha256": "dd86708c2a5070e5542c906c7117246f9fb4757f4528185f7c7a56d932c9fe55",
+  "trials": [
+    {
+      "provider": "huggingface",
+      "device_reported": "CPU",
+      "process_started": "2027-01-02T08:55:16.879318+00:00",
+      "process_finished": "2027-01-02T08:55:19.063564+00:00",
+      "correct": 253,
+      "total": 297,
+      "prediction_sha256": "a80935b8fdb63d54f7cce32556c83eadd7efa635f7a2584fcbe68113c2a868c4",
+      "target_sha256": "e7e87e0ab1d1814c4420ecd904dea92bf6a05de1b7d724842fa0ccce6c7b11f3",
+      "exit_code": 0,
+      "final_state": "COMPLETED"
+    },
+    {
+      "provider": "modal",
+      "device_reported": "Tesla T4",
+      "process_started": "2027-01-02T08:55:16.883024+00:00",
+      "process_finished": "2027-01-02T08:55:22.205370+00:00",
+      "correct": 253,
+      "total": 297,
+      "prediction_sha256": "a80935b8fdb63d54f7cce32556c83eadd7efa635f7a2584fcbe68113c2a868c4",
+      "target_sha256": "e7e87e0ab1d1814c4420ecd904dea92bf6a05de1b7d724842fa0ccce6c7b11f3",
+      "exit_code": 0,
+      "final_state": "stopped"
+    }
+  ],
+  "process_overlap_seconds": 2.1805408,
+  "process_clock_note": "Remote UTC process markers. Includes interpreter startup and imports. Excludes environment preparation and the synchronization wait. Provider clock skew was not independently measured.",
+  "predictions_matched": 297,
+  "targets_matched": 297,
+  "credits": {
+    "hf_grant_decrease_usd": 0.000334,
+    "modal_itemized_usd": 0.00369189,
+    "modal_workspace_billed_usd": 0
+  },
+  "last_provider_check": "2027-01-02T08:56:47.498+00:00",
+  "extra_spend_observed_usd": 0
+}

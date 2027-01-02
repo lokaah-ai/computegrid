@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="442" viewBox="0 0 1160 442"><rect x="0" y="0" width="1160" height="442" rx="22" fill="#1a1421" stroke="none" stroke-width="0"/><g transform="translate(36 26) scale(0.4921875)">
+  <rect width="128" height="128" rx="22" fill="#c451ef"/>
+  <g stroke="#110e12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- The four tiles share a single silhouette. -->
+    <path fill="#110e12" d="M20 10Q35 9 55 10Q64 10 64 20L65 56Q65 64 55 65H19Q10 65 10 55L9 22Q9 11 20 10Z"/>
+    <path fill="#ffe20b" d="M74 10L107 9Q117 9 118 19L119 54Q119 64 110 64L74 65Q64 65 64 56L63 21Q63 11 74 10Z"/>
+    <path fill="#2ce5aa" d="M20 64L55 63Q64 63 64 73L65 108Q65 118 55 118H20Q9 118 9 108L10 74Q10 64 20 64Z"/>
+    <path fill="#ff5015" d="M75 64L108 64Q117 64 118 74L119 108Q119 119 108 119L74 118Q64 118 64 109L63 74Q63 64 75 64Z"/>
+    <!-- Side-eye -->
+    <g fill="#ffedc2" stroke="none">
+      <path d="M19 34L39 36C39 52 16 58 19 34ZM40 36L56 28C64 46 44 52 40 36Z"/>
+      <path d="M15 30Q15 28 19 28L38 30L37 26L41 31L55 23L58 24L41 34Z"/>
+    </g>
+    <g fill="#110e12" stroke="none">
+      <ellipse cx="34" cy="37" rx="5.6" ry="6.4"/>
+      <ellipse cx="54" cy="32" rx="5" ry="6"/>
+    </g>
+    <!-- Wide awake -->
+    <g fill="#ffedc2" stroke-width="3.2">
+      <ellipse cx="84" cy="39" rx="10.5" ry="15.6"/>
+      <ellipse cx="104" cy="37" rx="10" ry="15.6"/>
+    </g>
+    <path d="M72 23Q78 10 87 18M98 16Q105 10 111 19" fill="none" stroke-width="3.3"/>
+    <g fill="#110e12" stroke="none">
+      <ellipse cx="90" cy="38" rx="5" ry="9"/>
+      <ellipse cx="110" cy="36" rx="5" ry="9"/>
+    </g>
+    <!-- Grinning -->
+    <path d="M18 98C17 77 29 67 39 93C45 70 58 72 58 96Q48 86 39 99Q28 90 18 98Z" fill="#2ce5aa" stroke-width="3.5"/>
+    <!-- Determined -->
+    <path fill="#ffedc2" d="M72 83L95 86C97 106 69 112 72 83ZM95 86L111 77C118 99 98 104 95 86Z"/>
+    <path fill="none" d="M69 82L94 86L108 71M90 81L94 86"/>
+    <g fill="#110e12" stroke="none">
+      <ellipse cx="89" cy="89" rx="6" ry="7"/>
+      <ellipse cx="108" cy="84" rx="5.3" ry="7"/>
+    </g>
+  </g>
+</g><text x="116" y="68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#fff3cb" text-anchor="start" font-size="38" font-weight="800" letter-spacing="-0.6">Use ComputeGrid</text><text x="1122" y="62" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#fffbf2" text-anchor="end" font-size="23" font-weight="500" letter-spacing="0">Codex   /   Claude Code   /   Cursor CLI</text><rect x="36" y="128" width="333" height="151" rx="16" fill="#ffe314" stroke="none" stroke-width="0"/><text x="58" y="174" font-family="Menlo, Consolas, monospace" fill="#1a1421" text-anchor="start" font-size="22" font-weight="800" letter-spacing="0">01</text><text x="57" y="217" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1a1421" text-anchor="start" font-size="39" font-weight="800" letter-spacing="-1">Discover</text><text x="58" y="253" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1a1421" text-anchor="start" font-size="19" font-weight="550" letter-spacing="0">Check accounts and credits</text><path d="M376 205h27m-10 -11 11 11-11 11" stroke="#fff3cb" fill="none" stroke-linecap="round" stroke-width="4"/><rect x="200" y="279" width="3" height="38" rx="1" fill="#fff3cb" stroke="none" stroke-width="0"/><rect x="413" y="128" width="333" height="151" rx="16" fill="#38e4ad" stroke="none" stroke-width="0"/><text x="435" y="174" font-family="Menlo, Consolas, monospace" fill="#1a1421" text-anchor="start" font-size="22" font-weight="800" letter-spacing="0">02</text><text x="434" y="217" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1a1421" text-anchor="start" font-size="39" font-weight="800" letter-spacing="-1">Plan</text><text x="435" y="253" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1a1421" text-anchor="start" font-size="19" font-weight="550" letter-spacing="0">Choose where trials fit</text><path d="M753 205h27m-10 -11 11 11-11 11" stroke="#fff3cb" fill="none" stroke-linecap="round" stroke-width="4"/><rect x="577" y="279" width="3" height="38" rx="1" fill="#fff3cb" stroke="none" stroke-width="0"/><rect x="790" y="128" width="333" height="151" rx="16" fill="#dda0fc" stroke="none" stroke-width="0"/><text x="812" y="174" font-family="Menlo, Consolas, monospace" fill="#1a1421" text-anchor="start" font-size="22" font-weight="800" letter-spacing="0">03</text><text x="811" y="217" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1a1421" text-anchor="start" font-size="39" font-weight="800" letter-spacing="-1">Run</text><text x="812" y="253" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1a1421" text-anchor="start" font-size="19" font-weight="550" letter-spacing="0">Run, verify and check shutdown</text><rect x="954" y="279" width="3" height="38" rx="1" fill="#fff3cb" stroke="none" stroke-width="0"/><rect x="35" y="314" width="1090" height="93" rx="14" fill="#352944" stroke="none" stroke-width="0"/><text x="580" y="353" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#fff3cb" text-anchor="middle" font-size="27" font-weight="700" letter-spacing="0">Provider guides, sign-ins and tools</text><text x="580" y="385" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#fffbf2" text-anchor="middle" font-size="20" font-weight="450" letter-spacing="0">Kaggle    •    Colab    •    Hugging Face    •    Modal    •    Lightning    •    Nebius    •    Baseten    •    RunPod</text></svg>

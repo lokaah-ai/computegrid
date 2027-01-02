@@ -1,0 +1,15 @@
+{
+  "name": "lokaah-ai",
+  "owner": {
+    "name": "Lokaah AI"
+  },
+  "metadata": {
+    "description": "Use the compute you already have with ComputeGrid."
+  },
+  "plugins": [
+    {
+      "name": "computegrid",
+      "source": "./"
+    }
+  ]
+}

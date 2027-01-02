@@ -1,0 +1,18 @@
+{
+  "name": "computegrid",
+  "version": "0.1.0-alpha.3",
+  "description": "Find compute across eight cloud providers, plan experiments within your limits and verify parallel runs.",
+  "author": {
+    "name": "Lokaah AI",
+    "url": "https://github.com/lokaah-ai"
+  },
+  "repository": "https://github.com/lokaah-ai/computegrid",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "gpu",
+    "cloud-computing",
+    "machine-learning",
+    "experiments"
+  ]
+}

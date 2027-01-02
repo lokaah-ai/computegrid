@@ -1,64 +1,75 @@
-# ComputeGrid
+<h1 align="center">
+  <img src="docs/media/banner.png" width="100%" alt="ComputeGrid">
+</h1>
 
-Ask Codex to check your cloud credits, find a place to run a workload or verify a parallel experiment.
+<p align="center"><strong>Use the compute you already have, with the agent you already use.</strong></p>
+<p align="center"><a href="#install">Install</a> · <a href="#first-conversation">First conversation</a> · <a href="#providers">8 providers</a> · <a href="docs/experiment/README.md">Live experiment</a> · <a href="docs/architecture.md">How it works</a></p>
 
-**v0.1.0-alpha.2** · One Codex skill · Tested on macOS · [Why ComputeGrid exists](PHILOSOPHY.md)
+You have CPU credits on Hugging Face and a T4 available through Modal. Will your classifier make the same mistakes on both? Ask one agent to check the accounts, compare options, and bring back both results.
 
-## Install once
+> Use ComputeGrid to compare my classifier on a CPU and a T4. Use existing credits only. Show me the plan first.
 
-You need Codex and Node.js with `npx`. From this folder, run the following command. It installs one user-wide skill. If you have a different skill named `computegrid`, back it up first because this command can replace it.
+We ran this comparison on Hugging Face and Modal. **Both machines made the same 297 predictions, including the same 44 mistakes.** Both stopped. Existing credits covered the run.
+
+[![Replay of the CPU and T4 experiment. The processes overlapped for 2.18 seconds. Both classified 253 of 297 digits correctly.](docs/media/replay.gif)](docs/experiment/README.md)
+
+[18-second replay (MP4)](docs/media/replay.mp4) · [Inspect every prediction](docs/experiment/predictions.csv) · [Check the measurements](docs/experiment/results.json)
+
+## Install
+
+Choose your agent and paste **one line** into a terminal. You need its CLI and Git read access to this private repository. Only the providers you use need accounts and tools. [Setup and upgrades](docs/setup.md)
+
+**Codex** registers the marketplace, then installs the plugin.
 
 ```sh
-npx --yes skills@1.13.1 add . -g -a codex -y
+codex plugin marketplace add https://github.com/lokaah-ai/computegrid.git && codex plugin add computegrid@lokaah-ai
 ```
 
-Open a fresh Codex session in any project and say **Use ComputeGrid**. With no other instructions, it checks your existing sign-ins and stops after showing what it can verify. Only the providers you use need their tools and accounts. Complete any new sign-in through the provider. Never paste credentials into chat.
+**Claude Code**
 
-The [skills installer](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) copies the whole package, including `.internal/`. Keep that folder intact. If you previously linked the three workflows separately, remove only those old links once the new skill works.
+```sh
+claude plugin install computegrid --marketplace https://github.com/lokaah-ai/computegrid.git
+```
 
-## What to ask
+**Cursor CLI** on installations where `cursor-agent` provides Grok Build. Review the repository and confirm trust when prompted.
 
-**Check an account**
+```sh
+cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git
+```
 
-> Use ComputeGrid to show my Hugging Face hardware and credits. Use my current sign-in only.
+## First conversation
 
-**Compare options**
+Open a fresh session in your project and say
 
-> Use ComputeGrid to plan one CPU and one Tesla T4 trial of train.py across two providers. Only train.py may leave the project. Use existing credits only. Explain the choices and stop before submitting.
+> Use ComputeGrid
 
-**Run and verify**
+Your agent checks existing sign-ins and reports accounts, credits, hardware and active work. Missing access stays visible. This first request stops at the inventory. It grants no permission to upload or start a job.
 
-> Use ComputeGrid to run the two proposed trials once in parallel. Send only train.py to the named accounts. Keep them private and spend no extra money. Stop if either trial lacks coverage. Compare the scores and verify shutdown.
+| When you want to | Ask your agent |
+| --- | --- |
+| Compare options | Use ComputeGrid to plan two trials of `train.py` on different providers. Use my credits only. Stop before launch. |
+| Run the approved plan | Run the two proposed trials once in parallel. Send only `train.py` to the two named accounts. Spend no extra money. Verify the scores and shutdown. |
+| Resume later | Use ComputeGrid to check the original jobs in `run.json`. Do not resubmit them. |
 
-Replace `train.py` with a trusted script that prints a score. You can also request a run directly. ComputeGrid checks placement first. Only provider controls can enforce spending limits. A signed-in billing page may be needed to confirm coverage.
+Your agent keeps private records for [discovery](references/computegrid-discover/SKILL.md), [planning](references/computegrid-plan/SKILL.md) and [execution](references/computegrid-run/SKILL.md). The providers handle authentication, compute and billing. ComputeGrid runs no background service.
 
-**Check a previous run**
+## Providers
 
-> Use ComputeGrid to review this run.json and the saved outputs offline. Tell me what completed and whether anything might still be running.
+| Provider | What we verified |
+| --- | --- |
+| <img src="docs/media/providers/hf.svg" width="22" alt=""> [Hugging Face](references/providers/huggingface/SKILL.md) | CPU Basic in this experiment. An earlier T4 job also passed. |
+| <img src="docs/media/providers/modal.svg" width="22" alt=""> [Modal](references/providers/modal/SKILL.md) | Tesla T4 sandbox in this experiment. An earlier CPU sandbox also passed. |
+| <img src="docs/media/providers/kaggle.png" width="22" alt=""> [Kaggle](references/providers/kaggle/SKILL.md) | Private CPU scripts passed. We cancelled a queued T4 request. |
+| <img src="docs/media/providers/colab.png" width="22" alt=""> [Google Colab](references/providers/colab/SKILL.md) | Earlier CPU and T4 sessions passed. |
+| <img src="docs/media/providers/lightning.png" width="22" alt=""> [Lightning AI](references/providers/lightning/lightning-studios/SKILL.md) | CPU Studio passed through its editor. CLI permissions varied. |
+| <img src="docs/media/providers/nebius.png" width="22" alt=""> [Nebius](references/providers/nebius/cloud/nebius-cloud-basics/SKILL.md) | Discovery only. No AI Cloud project was available. Token Factory has separate access. |
+| <img src="docs/media/providers/baseten.png" width="22" alt=""> [Baseten](references/providers/baseten/SKILL.md) | Discovery only. We could not confirm sandbox funding. |
+| <img src="docs/media/providers/runpod.png" width="22" alt=""> [RunPod](references/providers/runpod/runpod/SKILL.md) | Discovery only. The account had no prepaid balance. |
 
-Keep the private records. Discovery saves `inventory.json`, planning saves `plan.json`, and execution saves `run.json` with the provider IDs. Jobs can continue after you close Codex. For a live check, ask to inspect the original jobs without resubmitting.
+## Before you run
 
-## What we tested
+A balance alone does not guarantee free execution. Only provider controls can enforce a spending limit. When coverage is unclear, ask your agent to hold the trial. Keep `inventory.json`, `plan.json`, `run.json` and logs private. Closing a chat may leave a cloud job running.
 
-All eight connections returned live account information. What a provider exposes varies by account and product.
+[Connect a provider](docs/setup.md#connect-a-provider) · [Understand permissions](docs/setup.md#permissions-and-costs) · [Read the design](PHILOSOPHY.md) · [Explore the plugin](docs/architecture.md)
 
-| Provider | Tool used for discovery | Live workload evidence |
-| --- | --- | --- |
-| [Hugging Face](.internal/providers/huggingface/SKILL.md) | `hf` | Runner verified a CPU Basic job. Earlier T4 job also passed. |
-| [Modal](.internal/providers/modal/SKILL.md) | `modal` and Python SDK | Runner verified a Tesla T4 sandbox. Earlier CPU sandbox also passed. |
-| [Kaggle](.internal/providers/kaggle/SKILL.md) | `kaggle` | Earlier private CPU scripts passed. A queued T4 was cancelled. |
-| [Google Colab](.internal/providers/colab/SKILL.md) | `colab` | Earlier CPU and T4 sessions passed. |
-| [Lightning AI](.internal/providers/lightning/lightning-studios/SKILL.md) | `lightning` and SDK | Earlier CPU Studio passed. The CLI alone had limited access. |
-| [Nebius](.internal/providers/nebius/cloud/nebius-cloud-basics/SKILL.md) | `nebius` | Discovery only. No Cloud project was available. [Token Factory](.internal/providers/nebius/token-factory/SKILL.md) uses separate access. |
-| [Baseten](.internal/providers/baseten/SKILL.md) | `baseten` | Discovery only. Sandbox funding was unverified. |
-| [RunPod](.internal/providers/runpod/runpod/SKILL.md) | Hosted MCP connection | Discovery only. No prepaid balance was available. |
-
-On 2 January 2027 the Hugging Face and Modal classifier processes overlapped for about 5.33 seconds by their host clocks. Both classified 253 of 297 digits correctly and agreed on every prediction. Both stopped. Existing credits covered usage. This small study tests correctness and concurrency.
-
-## Privacy and licensing
-
-ComputeGrid consists of instructions for your agent. It runs no central service and maintains no credential store. Your agent, its tools and the selected providers handle the data. Keep account inventories, logs and outputs private. Remove account names, resource IDs and credentials before sharing a report.
-
-The [provider copies](.internal/providers/) include examples and scripts. Linking the skills does not run them. Some examples can create billable resources, configure SSH or start a network service. Review commands before approving them.
-
-ComputeGrid's own files use [Apache 2.0](LICENSE). The provider copies retain their own licenses. [Baseten](.internal/providers/baseten/LICENSE) uses MIT. The other eight source trees include Apache 2.0 licenses. [Provider versions](.internal/providers/versions.json) records each repository, revision, path mapping and Git tree. The copies stay pinned when a CLI updates.
+ComputeGrid is licensed under [Apache 2.0](LICENSE). Bundled provider materials keep their [original licenses and marks](docs/credits.md).

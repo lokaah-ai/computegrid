@@ -3,9 +3,9 @@
 </h1>
 
 <p align="center">
-  <a href="docs/architecture.md#where-the-implementation-lives"><img src="https://img.shields.io/badge/v0.1.0--alpha.4-6D28D9" alt="ComputeGrid v0.1.0-alpha.4"></a>
+  <a href="https://github.com/lokaah-ai/computegrid/releases/tag/v0.1.0-alpha.4"><img src="https://img.shields.io/badge/v0.1.0--alpha.4-6D28D9" alt="ComputeGrid v0.1.0-alpha.4"></a>
   <a href="#install"><img src="https://img.shields.io/badge/3_agents-FFDC19" alt="3 agents"></a>
-  <a href="#providers"><img src="https://img.shields.io/badge/8_providers-36DDB2" alt="8 providers"></a>
+  <a href="#providers"><img src="https://img.shields.io/badge/8_checked-5_ran_jobs-36DDB2" alt="8 providers checked, jobs completed on 5"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Apache_2.0-FF7733" alt="Apache 2.0 license"></a>
 </p>
 
@@ -17,7 +17,7 @@ You want to try four learning rates. You have GPU hours on Kaggle, compute units
 - **Plan.** See where each trial could run, which account would pay and what has to wait.
 - **Run.** Approve a batch. Your agent runs the trials in parallel, compares results and checks that the jobs stopped.
 
-Your agent can also check Hugging Face, Lightning AI, Nebius, Baseten and RunPod. [See what we verified on all eight providers](#providers).
+**Discovery covers eight providers.** We completed jobs on Kaggle, Google Colab, Hugging Face, Modal and Lightning AI. We checked Nebius, Baseten and RunPod for access and funding only. [See what we verified on all eight providers](#providers).
 
 ## Install
 
@@ -61,11 +61,46 @@ To check just one provider, name it in your prompt.
 
 > Use ComputeGrid to check only Kaggle. How much GPU time do I have left, and when does it reset?
 
-If your project has a training script, try planning the four trials from the opening example.
+### What did ComputeGrid find?
 
-> Use ComputeGrid to plan four runs of `train.py` with learning rates 0.1, 0.01, 0.001 and 0.0001. Can I run all four in parallel across Kaggle, Colab and Modal using only my existing credits? Show me the plan and stop.
+We checked eight providers before each of two CPU experiments on 2 January 2027. In the first, we could confirm two places to run. In the second, we could use five.
 
-[See how to approve a batch and check the results](#how-would-you-run-1000-experiments)
+| Provider | 12 digit classifiers | 15 square packings |
+| --- | --- | --- |
+| Hugging Face | 6 trials on prepaid CPU Basic | 3 searches on CPU Basic |
+| Modal | 6 trials using included credits | 3 searches using included credits |
+| Kaggle | GPU quota visible, CPU slot uncertain | 3 searches in a private CPU notebook |
+| Google Colab | Units available, no confirmed job limit | 3 searches with automatic teardown |
+| Lightning AI | No healthy region listed | 3 searches in an existing free Studio |
+| Nebius | No verified cloud project | Skipped for the same reason |
+| Baseten | CPU funding unclear | Skipped for the same reason |
+| RunPod | No prepaid funds | Skipped for the same reason |
+
+The Lightning AI listing still showed no healthy region during the second check. The plan allowed one existing Studio if we could reach it. We verified access and ran all three searches there.
+
+[Download the two parallel plans](docs/placement.csv) · [Compare the results](#when-is-one-provider-faster-than-five)
+
+### Try your first experiment
+
+Does a deeper random forest read handwritten digits more accurately? ComputeGrid includes the [training script](docs/sweep/study.py). The data comes with scikit-learn. Copy this into your agent.
+
+```text
+Use ComputeGrid to plan two CPU jobs. Find docs/sweep in your ComputeGrid installation.
+Use Python 3.11 and the packages in requirements.txt.
+Compare tree depths 5 and 12 with these commands in docs/sweep.
+
+python study.py 3
+python study.py 9
+
+Use existing sign-ins and free quota or included credits only.
+Show where each job would run and why. Stop before uploads or launches.
+```
+
+Review the accounts, files and costs. If the plan works for you, approve it.
+
+> Run only the two approved trials. Send only the script and requirements. Skip any job that could cost extra. Compare validation accuracy and confirm both workers stopped.
+
+**No cloud accounts?** [Run the two trials on your CPU](docs/sweep/README.md#try-two-trials-on-your-cpu) or [check the saved results offline](docs/sweep/README.md#check-the-numbers-offline).
 
 ## Live experiment
 
@@ -140,7 +175,7 @@ To continue in a new chat, give your agent the private `run.json` file.
 
 ## Providers
 
-We ran workloads on five providers. On the other three, we could only check account access. [Connect a provider](docs/setup.md#connect-a-provider)
+We ran workloads on five providers. For the other three, our checks stopped at discovery. [Connect a provider](docs/setup.md#connect-a-provider)
 
 | Provider | What we verified |
 | --- | --- |
@@ -162,5 +197,7 @@ Your agent uses each provider’s own tools and sign-in. Each trial runs on one 
 | Discover | `inventory.json` records accounts, balances, capacity and unknowns. |
 | Plan | `plan.json` explains each assignment and any holds. |
 | Run | `run.json` links trials to job IDs, outputs and shutdown checks. |
+
+[Report a bug or request a feature](https://github.com/lokaah-ai/computegrid/issues/new/choose) · [Report a security issue privately](SECURITY.md)
 
 [Architecture](docs/architecture.md) · [Design principles](PHILOSOPHY.md) · [Apache 2.0 license](LICENSE) · [Provider licenses and credits](docs/credits.md)

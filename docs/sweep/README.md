@@ -11,6 +11,27 @@
 
 Each worker ran one trial at a time. Modal returned its six results 64.67 seconds into the parallel run. We still had to wait for Hugging Face. The last result arrived at 129.74 seconds.
 
+[See the eight provider checks and assignments](../placement.csv). The `digits` rows cover the parallel run. Each number identifies one trial in the [leaderboard](leaderboard.csv). The `squares` rows use puzzle sizes instead.
+
+## Try two trials on your CPU
+
+From the root of a [local copy of ComputeGrid](https://github.com/lokaah-ai/computegrid), run this with [uv](https://docs.astral.sh/uv/getting-started/installation/). It can download Python and the listed packages. The images come with scikit-learn. Neither trial needs a cloud account.
+
+```sh
+uv run --python 3.11 --with-requirements docs/sweep/requirements.txt python docs/sweep/study.py 3 9
+```
+
+Look for the two lines containing `"event":"result"`. Compare `correct` out of `total`. Each model uses 400 trees and considers 16 features per split. Only the depth limit changes.
+
+| Trial | Maximum depth | Correct in the cloud runs | Validation accuracy |
+| --- | ---: | ---: | ---: |
+| 3 | 5 | 3,367 of 3,594 | 93.68% |
+| 9 | 12 | 3,518 of 3,594 | 97.89% |
+
+The deeper model got **151 more predictions right**. Omit `3 9` to train all 12 settings. To try the same pair across providers, use the [planning prompt](../../README.md#try-your-first-experiment).
+
+Fresh training can give slightly different results. When we retrained all 12 settings on an Apple silicon Mac with Python 3.11.15, the data, folds and package versions matched the cloud study. We saw 38 different predictions out of 43,128. Trial 9 still won, and both counts in the table stayed the same. The [offline check](#check-the-numbers-offline) compares the two saved cloud runs.
+
 ## What the clock measured
 
 We used one monotonic clock on the submitting computer. Each timer started just before the first submission and stopped when we saved the last output. That includes queueing, startup, dependency installation, training, prediction, polling and retrieval. Discovery, planning, verification and final shutdown checks were outside the timer.

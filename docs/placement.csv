@@ -1,0 +1,17 @@
+date_utc,study,provider,discovery,decision,reason,trial_or_puzzle_numbers
+2027-01-02,digits,huggingface,Prepaid grant with automatic recharge off,proposed,CPU Basic available within the grant,1 3 5 8 10 12
+2027-01-02,digits,modal,Included credits and no active sandboxes,proposed,One CPU sandbox within the allowance,2 4 6 7 9 11
+2027-01-02,digits,kaggle,Accelerator quota visible,skipped,Private CPU availability and timing unclear,
+2027-01-02,digits,colab,Compute units available,skipped,No fixed job limit confirmed,
+2027-01-02,digits,lightning,Cloud listing showed no healthy region,skipped,No verified CPU route for this plan,
+2027-01-02,digits,baseten,Account visible,skipped,Could not verify funding for CPU sandboxes,
+2027-01-02,digits,nebius,No verified cloud project,skipped,No project available to run the workload,
+2027-01-02,digits,runpod,No prepaid funds available,skipped,No covered CPU Pod,
+2027-01-02,squares,huggingface,Prepaid grant with automatic recharge off,proposed,CPU Basic with a 360 second limit,540 638 530
+2027-01-02,squares,modal,Included credits available,proposed,One sandbox with two cores and a 360 second limit,295 976 797
+2027-01-02,squares,kaggle,Free private CPU runtime identified,proposed,Private CPU notebook without an accelerator,738 371 914
+2027-01-02,squares,colab,Compute units available and no active sessions,proposed,Standard CPU with automatic teardown,685 303 962
+2027-01-02,squares,lightning,Existing free CPU Studio identified,proposed,Reuse only after checking access to that Studio,401 736 636
+2027-01-02,squares,baseten,Account visible,skipped,Could not verify funding for CPU sandboxes,
+2027-01-02,squares,nebius,No verified cloud project,skipped,No project available to run the workload,
+2027-01-02,squares,runpod,No prepaid funds available,skipped,No covered CPU Pod,

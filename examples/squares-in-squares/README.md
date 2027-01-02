@@ -41,7 +41,9 @@ We first ran three searches at a time inside one Modal sandbox, in five batches.
 | Hugging Face | 540 | 638 | 530 | Job completed |
 | Lightning AI | 401 | 736 | 636 | Studio stopped |
 
-Each number is a puzzle size. We scheduled the waves for 0, 24 and 48 seconds after a common start. A busy worker finished its previous search first.
+Each number is a puzzle size. The [discovery and planning records](../../docs/placement.csv) show why three other providers received no work.
+
+We scheduled the waves for 0, 24 and 48 seconds after a common start. A busy worker finished its previous search first.
 
 - **96.52 seconds** passed before the last worker was ready.
 - **47.93 more seconds** passed before our scheduled start. We chose that wait to make overlap easy to observe.

@@ -1,14 +1,15 @@
 ---
-name: computegrid-cloud
-description: Coordinate a cloud study across discovery, planning and execution. Use this entry point for end-to-end experiments or for existing ComputeGrid Cloud requests.
+name: computegrid
+description: Use ComputeGrid to discover cloud accounts and credits, choose where to run CPU or GPU work, execute approved trials in parallel, or verify and recover an existing run. Use when the user says “use ComputeGrid” or “use computegrid”.
 ---
 
-# ComputeGrid Cloud
+# ComputeGrid
 
-Resolve this file's real path before following links. Use the local machine for coordination and verification. Let the providers manage credentials and compute.
+Resolve links from the real directory of this file. Read the linked instructions directly, including the bundled provider guides. The user only needs this skill.
 
-- [Discover](computegrid-discover/SKILL.md) checks available accounts, credits and compute. Stop after the inventory for a discovery request.
-- [Plan](computegrid-plan/SKILL.md) places the workload and explains exclusions. Stop before submitting anything for a placement request.
-- [Run](computegrid-run/SKILL.md) handles authorized execution, verification, recovery and cleanup. It uses the planner for new work. For existing trials give it the saved record. For a saved-results review stay offline.
+- **“Use ComputeGrid”** on its own means [discover](.internal/computegrid-discover/SKILL.md) with existing sign-ins only. Show the inventory and stop. Respect any narrower scope.
+- **Where could this run?** Follow [plan](.internal/computegrid-plan/SKILL.md). Explain the choices and stop before submission.
+- **Run this workload.** Follow [run](.internal/computegrid-run/SKILL.md). It calls the planner for new work. Reuse the user's constraints and the current plan. Never launch held trials.
+- **Check, resume or stop.** Follow [run](.internal/computegrid-run/SKILL.md) with the original record. Do not resubmit. Stay offline for a saved-results review.
 
-Follow the user's limits throughout. A saved plan or successful sign-in grants no permission to run or spend.
+Use the provider's own sign-in and tools. Never treat a plan, a successful login or a provider example as permission to share files, run work or spend. If the request is ambiguous, stay read-only.

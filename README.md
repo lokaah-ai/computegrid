@@ -4,7 +4,7 @@ Discover compute, choose where to run a workload and verify independent experime
 
 Give the agent a question, a trusted workload and a spending limit. It uses your existing provider sign-ins and saves a private note with the results and any resources still running.
 
-[Discover accounts](computegrid-discover/SKILL.md) · [Plan assignments](computegrid-plan/SKILL.md) · [Run experiments](SKILL.md) · [Provider versions](providers/versions.json) · [Why it works this way](PHILOSOPHY.md)
+[Discover accounts](computegrid-discover/SKILL.md) · [Plan assignments](computegrid-plan/SKILL.md) · [Run experiments](computegrid-run/SKILL.md) · [Provider versions](providers/versions.json) · [Why it works this way](PHILOSOPHY.md)
 
 ## Discover compute
 
@@ -54,7 +54,17 @@ test -f computegrid-plan/SKILL.md &&
   ln -s "$PWD/computegrid-plan" "$skills/computegrid-plan"
 ```
 
-To add the experiment skill, run this block too.
+For execution, link the runner. It uses the planner and provider guides in the same checkout.
+
+```sh
+skills="$HOME/.agents/skills"
+mkdir -p "$skills"
+test -f computegrid-run/SKILL.md &&
+  test ! -e "$skills/computegrid-run" && test ! -L "$skills/computegrid-run" &&
+  ln -s "$PWD/computegrid-run" "$skills/computegrid-run"
+```
+
+The [original entry point](SKILL.md) remains available for existing workflows.
 
 ```sh
 skills="$HOME/.agents/skills"
@@ -64,7 +74,7 @@ grep -qx 'name: computegrid-cloud' SKILL.md &&
   ln -s "$PWD" "$skills/computegrid-cloud"
 ```
 
-In a fresh session, use `$computegrid-discover` for an inventory, `$computegrid-plan` for assignments and `$computegrid-cloud` for experiments. To uninstall, remove only the links you created.
+In a fresh session, use `$computegrid-discover` for an inventory, `$computegrid-plan` for assignments and `$computegrid-run` to execute, resume or verify a study. To uninstall, remove only the links you created.
 
 ## Maintain provider versions
 
@@ -80,17 +90,21 @@ For example, after staging Kaggle, get its new `tree` value with `git rev-parse 
 
 This example assumes your own `train.py` prints a score.
 
-> Use $computegrid-cloud. Run train.py once on a private Kaggle CPU and once on a Colab T4. Only train.py may leave this folder. Use existing quota and compute units. Spend no extra money. Skip any route whose cost you can’t verify. Save the run references privately, check both scores and confirm shutdown.
+> Use $computegrid-run. Compare train.py on one CPU and one Tesla T4 across two providers at the same time. Only train.py may leave this folder. Keep the trials private. Use existing allowances with no extra spending. Skip any route whose cost you can’t verify. Check both scores and confirm shutdown.
+
+If you have a saved `plan.json`, supply its path and authorize the trials you want. Held and unassigned trials stay blocked. A changed placement needs a new plan. The runner saves `RUN.md` and `run.json` privately, including the exact provider references.
 
 Later, give the agent the saved note and outputs.
 
-> Use $computegrid-cloud to review this study from saved files only. Recheck the scores. Tell me when each resource was last checked and what remains unknown.
+> Use $computegrid-run to review this study from saved files only. Recheck the scores. Tell me when each resource was last checked and what remains unknown.
 
 ## What we verified
 
 Live discovery checked all eight providers in parallel without starting a workload. It found both personal and organization balances on Hugging Face. A second Modal profile remained accessible when the default login expired. Some providers exposed usage without a remaining balance.
 
 The planner compared a CPU trial and a Tesla T4 trial of a handwritten digit classifier against one live inventory spanning all eight providers. Two agents chose Kaggle for CPU and Colab for T4. Neither cleared the trials because the inventory could not confirm full cost coverage. Planning submitted no work.
+
+For a live test, the agent checked billing settings in the providers’ dashboards and made a new plan. The runner used Hugging Face Jobs for CPU and a Modal sandbox for Tesla T4. The classifier processes overlapped for about 5.33 seconds. Both got 253 of 297 digits right and agreed on every prediction. The job finished and the sandbox exited. Existing credits covered usage.
 
 In earlier tests, a Kaggle CPU and a Colab Tesla T4 ran the same classifier. Both got 253 of 297 images right and made the same 44 mistakes. A second agent repeated the live comparison and confirmed both runs ended.
 

@@ -1,6 +1,6 @@
-<p align="center">
+<h1 align="center">
   <img src="docs/media/banner.png" width="100%" alt="ComputeGrid">
-</p>
+</h1>
 
 <p align="center">
   <a href="plugin.json"><img src="https://img.shields.io/badge/v0.1.0--alpha.4-6D28D9" alt="Plugin v0.1.0-alpha.4"></a>
@@ -9,61 +9,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Apache_2.0-FF7733" alt="Apache 2.0 license"></a>
 </p>
 
-<h1 align="center">Your agent knows your code. Show it your compute.</h1>
+**ComputeGrid helps Codex, Claude Code and Cursor CLI run experiments across your cloud accounts.**
 
-You’ve got GPU hours on **Kaggle**, compute units on **Google Colab** and credits on **Hugging Face** and **Modal**. Your agent can write the training script. How does it know what you have left, which GPUs are free or how to split the work?
+You want to try four learning rates. You have GPU hours on Kaggle, compute units on Google Colab and credits on Modal. Can you run all four trials at once without paying extra?
 
-**ComputeGrid** is a plugin for **Codex**, **Claude Code** and **Cursor CLI**. It checks those accounts alongside **Lightning AI**, **Nebius**, **Baseten** and **RunPod**. Your agent uses each provider’s own tools to plan the split, run approved trials in parallel and compare results in one chat.
+- **Discover.** Ask your agent to check available hardware, remaining credits and running jobs.
+- **Plan.** See where each trial could run, which account would pay and what has to wait.
+- **Run.** Approve a batch. Your agent runs the trials in parallel, compares results and checks that the jobs stopped.
 
-<p align="center">
-  <strong><a href="#install">Install</a></strong> ·
-  <a href="#first-conversation">First prompt</a> ·
-  <a href="#live-experiment">Live run</a> ·
-  <a href="#providers">Providers</a>
-</p>
-
-## How would you run 1,000 experiments?
-
-Imagine testing **100 model configurations with 10 random seeds each**. You have a training script and a CSV with one row per trial. The same approach works for independent simulations.
-
-> Use ComputeGrid to plan 1,000 runs of `train.py`, one per row in `sweep.csv`. Use only my existing credits. Which machines can run in parallel? Show me the first batch, what has to wait and why. Stop before launch.
-
-Suppose Kaggle and Colab each have one GPU available and Modal has two. Your credits cover the first four trials. What if Colab runs out of units after that?
-
-| Provider | First batch | Proposed next batch |
-| --- | --- | --- |
-| <img src="docs/media/providers/kaggle.png" width="18" alt=""> Kaggle | Trial 1 | Trial 5 |
-| <img src="docs/media/providers/colab.png" width="18" alt=""> Google Colab | Trial 2 | On hold |
-| <img src="docs/media/providers/modal.svg" width="18" alt=""> Modal | Trials 3 and 4 | Trials 6 and 7 |
-
-**Four trials can run together.** That leaves 996 to plan. With Colab on hold, the next batch fits three. Your agent checks the remaining credits and GPU availability before you approve more work. Any trial without confirmed coverage stays on hold.
-
-This is a planning example. ComputeGrid has no background scheduler. The live run below shows what we verified across two providers.
-
-## Live experiment
-
-> Use ComputeGrid to run my digit classifier on a CPU and a GPU at the same time. Use existing credits only. Do they make the same mistakes?
-
-[![Replay of the Hugging Face CPU and Modal T4 classifying handwritten digits in parallel.](docs/media/replay.gif)](docs/experiment/README.md)
-
-**Yes.** The Hugging Face CPU and the Modal T4 each got **253 of 297** digits right. We compared every prediction. They missed the same **44 digits**. On the very first image, both read a 1 as a 9.
-
-Both jobs stopped. We observed **$0 in extra charges** after credits. [See the measurements and costs](docs/experiment/README.md) · [Watch the 18-second replay](docs/media/replay.mp4)
-
-<details>
-<summary><strong>Check the result yourself without a cloud account</strong></summary>
-
-Give your agent [predictions.csv](docs/experiment/predictions.csv) and [results.json](docs/experiment/results.json). If you cloned this repo, they’re in `docs/experiment/`.
-
-> Use ComputeGrid to review these files offline. Did the CPU and GPU ever disagree? Show me the first five mistakes and check how long the classifier processes overlapped. Don’t contact any providers.
-
-Look for mistakes at test indices 0, 8, 11, 14 and 22, and about 2.18 seconds of overlap.
-
-</details>
+The plugin also includes guides for Hugging Face, Lightning AI, Nebius, Baseten and RunPod. [See what we verified on all eight providers](#providers).
 
 ## Install
 
-With Git and your agent’s CLI installed, paste one command into a terminal. ComputeGrid uses your provider sign-ins. There’s no separate account or background service.
+You can [explore a real experiment](#live-experiment) without installing anything or signing into a cloud provider.
+
+With Git and your agent’s CLI installed, run one of the following commands.
 
 **Codex**
 
@@ -77,55 +37,118 @@ codex plugin marketplace add https://github.com/lokaah-ai/computegrid.git && cod
 claude plugin install computegrid --marketplace https://github.com/lokaah-ai/computegrid.git
 ```
 
-**Cursor CLI** · For `cursor-agent` builds that report Grok Build. Review the plugin before using `--trust`. [Installation verified, live check incomplete](docs/setup.md#what-we-tested).
+**Cursor CLI** · We verified installation on the Grok Build version of `cursor-agent`. A model usage limit interrupted the live check. Review the plugin before using `--trust`.
 
 ```sh
 cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git --trust
 ```
 
-[Check your installation](docs/setup.md) · [Connect a provider](docs/setup.md#connect-a-provider)
+[Setup and upgrades](docs/setup.md) · [Connect a provider](docs/setup.md#connect-a-provider) · [Tested clients](docs/setup.md#what-we-tested)
 
 ## First conversation
 
-Open a fresh chat in your project. Start with two words.
+Open a new chat in your project. Your first prompt can be just two words.
 
 ```text
 Use ComputeGrid
 ```
 
-Your agent checks your signed-in accounts and shows available hardware, credits, quotas and running jobs. It flags anything it couldn’t verify. **Nothing gets uploaded or launched.**
+Your agent checks all eight providers using existing sign-ins. It reports what it found and what it couldn’t verify. **This first check is read-only.** It doesn’t upload your files or start jobs.
 
-For the [1,000-trial example](#how-would-you-run-1000-experiments), ask for the plan above. Review the accounts, files and costs. If the first four trials fit your limits, you could say
+To check just one provider, name it in your prompt.
 
-> Check that `train.py` can use one row of settings and access the data without uploading it. If so, run only trials 1–4 in parallel on the approved accounts. Send only the script and each trial’s own settings. Hold any trial that might cost extra. Report validation accuracy, verify shutdown and stop.
+> Use ComputeGrid to check only Kaggle. How much GPU time do I have left, and when does it reset?
 
-To pick up later, give your agent the saved run file.
+If your project has a training script, try planning the four trials from the opening example.
 
-> Use ComputeGrid to check the original jobs in `run.json`. Which configurations finished? Is anything still running? Plan the next batch without resubmitting any jobs.
+> Use ComputeGrid to plan four runs of `train.py` with learning rates 0.1, 0.01, 0.001 and 0.0001. Can I run all four in parallel across Kaggle, Colab and Modal using only my existing credits? Show me the plan and stop.
+
+[See how to approve a batch and check the results](#how-would-you-run-1000-experiments)
+
+## Live experiment
+
+We ran the same handwritten digit classifier on a Hugging Face CPU and a Modal T4 GPU. Both got **253 of 297** digits right. Did they make the same mistakes?
+
+[![Replay of two classifier processes running in parallel on Hugging Face and Modal.](docs/media/replay.gif)](docs/experiment/README.md)
+
+**Yes.** The two machines agreed on all 297 predictions, including the same 44 mistakes. In the [first row of the results](docs/experiment/predictions.csv), both machines read a 1 as a 9.
+
+The two processes overlapped for about 2.18 seconds according to the hosts’ clocks. Both jobs stopped, and we observed $0 in extra charges after credits. The [experiment notes](docs/experiment/README.md) explain the timing and billing limits.
+
+<details>
+<summary><strong>Check all 297 predictions yourself</strong></summary>
+
+Give your agent [predictions.csv](docs/experiment/predictions.csv) and [results.json](docs/experiment/results.json), or use the local command below.
+
+> Review these files offline. Count disagreements, list the first five shared mistakes and calculate the overlap from the timestamps. Don’t contact any provider.
+
+The first five errors have test indices 0, 8, 11, 14 and 22. To check the totals yourself, run this command from the root of a local clone.
+
+```sh
+awk -F, 'NR > 1 {
+  if ($3 != $4) disagreements++
+  if ($3 == $4 && $3 != $2) shared_errors++
+}
+END { printf "%d predictions, %d disagreements, %d shared errors\n", NR-1, disagreements, shared_errors }' docs/experiment/predictions.csv
+```
+
+```text
+297 predictions, 0 disagreements, 44 shared errors
+```
+
+</details>
+
+## How would you run 1,000 experiments?
+
+You can plan larger batches of independent training runs or simulations the same way. Here’s a planning example for 100 configurations with 10 random seeds each. We haven’t tested a sweep of this size.
+
+> Use ComputeGrid to plan 1,000 runs of `train.py`, one per row in `sweep.csv`. Use existing credits only. Show me what can run in parallel and why. Stop before launch.
+
+Suppose four GPUs are available for the first batch. If Colab runs out of units, the next batch fits three trials.
+
+| Provider | First batch | Next batch if credits allow |
+| --- | --- | --- |
+| Kaggle | Trial 1 | Trial 5 |
+| Google Colab | Trial 2 | On hold |
+| Modal | Trials 3 and 4 | Trials 6 and 7 |
+
+Review the accounts, files and costs before approving a batch.
+
+> Run only trials 1–4 in parallel on the proposed accounts. Send only `train.py` and each trial’s settings. Skip any trial that needs a dataset upload or could cost extra. Compare validation accuracy and verify shutdown.
+
+To continue in a new chat, give your agent the private `run.json` file.
+
+> Use ComputeGrid to check the original jobs. Retrieve missing results without resubmitting anything. Plan the next batch.
 
 ## Before you run
 
-**Only providers can enforce spending caps.** Check storage, transfers and automatic purchases as well as compute. [Permissions and costs](docs/setup.md#permissions-and-costs)
-
-Closing a chat can leave jobs running. Keep `inventory.json`, `plan.json`, `run.json` and logs private.
+- **Costs.** Only the provider can enforce a spending cap. If you want no extra charges, ask your agent to hold any trial unless credits cover compute, storage and transfers.
+- **Access.** Use your provider’s sign-in. Keep credentials out of chat and [run records](docs/setup.md#return-to-a-run) private.
+- **Recovery.** Closing a chat can leave jobs running. If a submission times out, check the original job ID before trying again.
 
 ## Providers
 
-Start with one account. ComputeGrid checks all eight by default, or you can ask it to check only the providers you name.
+We ran workloads on five providers. On the other three, we could only check account access.
 
 | Provider | What we verified |
 | --- | --- |
-| <img src="docs/media/providers/hf.svg" width="22" alt=""> [Hugging Face](references/providers/huggingface/SKILL.md) | CPU Basic and T4 jobs completed. |
-| <img src="docs/media/providers/modal.svg" width="22" alt=""> [Modal](references/providers/modal/SKILL.md) | CPU and Tesla T4 sandboxes completed. |
-| <img src="docs/media/providers/kaggle.png" width="22" alt=""> [Kaggle](references/providers/kaggle/SKILL.md) | Private CPU scripts completed. We cancelled a queued T4 request. |
-| <img src="docs/media/providers/colab.png" width="22" alt=""> [Google Colab](references/providers/colab/SKILL.md) | CPU and T4 sessions completed. |
-| <img src="docs/media/providers/lightning.png" width="22" alt=""> [Lightning AI](references/providers/lightning/lightning-studios/SKILL.md) | CPU Studio worked through the editor. CLI permissions varied. |
-| <img src="docs/media/providers/nebius.png" width="22" alt=""> [Nebius](references/providers/nebius/cloud/nebius-cloud-basics/SKILL.md) | Discovery only. We had no AI Cloud project. Token Factory access is separate. |
-| <img src="docs/media/providers/baseten.png" width="22" alt=""> [Baseten](references/providers/baseten/SKILL.md) | Discovery only. We couldn’t confirm sandbox funding. |
-| <img src="docs/media/providers/runpod.png" width="22" alt=""> [RunPod](references/providers/runpod/runpod/SKILL.md) | Discovery only. The account had no prepaid balance. |
+| <img src="docs/media/providers/kaggle.png" width="20" alt=""> [Kaggle](references/providers/kaggle/SKILL.md) | Private CPU scripts completed. We cancelled a queued T4 request. |
+| <img src="docs/media/providers/colab.png" width="20" alt=""> [Google Colab](references/providers/colab/SKILL.md) | CPU and T4 sessions completed. |
+| <img src="docs/media/providers/hf.svg" width="20" alt=""> [Hugging Face](references/providers/huggingface/SKILL.md) | CPU Basic and T4 jobs completed. |
+| <img src="docs/media/providers/modal.svg" width="20" alt=""> [Modal](references/providers/modal/SKILL.md) | CPU and T4 sandboxes completed. |
+| <img src="docs/media/providers/lightning.png" width="20" alt=""> [Lightning AI](references/providers/lightning/lightning-studios/SKILL.md) | CPU Studio worked through the editor. CLI permissions varied. |
+| <img src="docs/media/providers/nebius.png" width="20" alt=""> [Nebius](references/providers/nebius/cloud/nebius-cloud-basics/SKILL.md) | Discovery only. No AI Cloud project was available. Token Factory access is separate. |
+| <img src="docs/media/providers/baseten.png" width="20" alt=""> [Baseten](references/providers/baseten/SKILL.md) | Discovery only. We couldn’t confirm sandbox funding. |
+| <img src="docs/media/providers/runpod.png" width="20" alt=""> [RunPod](references/providers/runpod/runpod/SKILL.md) | Discovery only. The account had no prepaid balance. |
 
-## Inside the plugin
+## How it works
 
-One [skill](skills/computegrid/SKILL.md) guides your agent through [discovery](references/computegrid-discover/SKILL.md), [planning](references/computegrid-plan/SKILL.md) and [execution](references/computegrid-run/SKILL.md). Your agent uses each provider’s own tools and keeps the original job IDs so it can check a run later.
+ComputeGrid is a [single skill](skills/computegrid/SKILL.md) with three workflows. The agent uses each provider’s own tools and [versioned instructions](references/providers/versions.json). Each trial runs on one provider. There’s no ComputeGrid account or background scheduler.
 
-[Design principles](PHILOSOPHY.md) · [Architecture](docs/architecture.md) · [Apache 2.0 license](LICENSE) · [Provider licenses and credits](docs/credits.md)
+| Workflow | Private record |
+| --- | --- |
+| [Discover](references/computegrid-discover/SKILL.md) | `inventory.json` records accounts, balances, capacity and unknowns. |
+| [Plan](references/computegrid-plan/SKILL.md) | `plan.json` explains each assignment and any holds. |
+| [Run](references/computegrid-run/SKILL.md) | `run.json` links trials to job IDs, outputs and shutdown checks. |
+
+[Architecture](docs/architecture.md) · [Design principles](PHILOSOPHY.md) · [Apache 2.0 license](LICENSE) · [Provider licenses and credits](docs/credits.md)

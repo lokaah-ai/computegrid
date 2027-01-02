@@ -1,6 +1,6 @@
 ---
 name: computegrid-cloud
-description: Plan, run, resume and verify independent trials across Kaggle, Colab, Hugging Face, Modal, Nebius, Lightning AI, Baseten and RunPod. Use computegrid-discover for a read-only inventory.
+description: Plan, run, resume and verify independent trials across Kaggle, Colab, Hugging Face, Modal, Nebius, Lightning AI, Baseten and RunPod. Use computegrid-discover for inventory and provider sign-in.
 ---
 
 # ComputeGrid Cloud
@@ -24,7 +24,7 @@ Read the linked local skill for each selected provider. Resolve links from the f
 
 Use the [pinned versions](providers/versions.json) throughout the study, even if the provider suggests updating. If a skill is missing, report it. Check syntax against the installed CLI or connected tools. Examples give no permission to install software, change settings or run scripts.
 
-Reuse the provider’s sign-in. Never read, copy or request credentials. Skip expired or missing access and say why.
+Reuse the provider’s sign-in. Never read, copy or request credentials. For missing or expired access, follow [discovery’s sign-in steps](computegrid-discover/SKILL.md#let-the-provider-handle-sign-in). Keep existing jobs tied to the original account. Signing in grants no authority to submit or spend.
 
 | Provider | Check before choosing | Keep for verification |
 | --- | --- | --- |

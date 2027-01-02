@@ -12,7 +12,13 @@ Open this folder with your coding agent. You can try discovery without installin
 
 > Read computegrid-discover/SKILL.md. Check all eight providers in parallel. Include every visible account, organization, credit and quota. Show what I can use without extra spending.
 
-The agent returns one table and saves a private `inventory.json` and `REPORT.md`. A visible organization balance may require separate permission to run jobs. Discovery uses existing sign-ins and stops before allocation.
+The agent returns one table and saves a private `inventory.json` and `REPORT.md`. A visible organization balance may require separate permission to run jobs. Discovery stops before allocation.
+
+The agent tries existing sign-ins, provider-managed refresh and other configured profiles first. To allow a new sign-in if needed, ask in a fresh session.
+
+> Use $computegrid-discover across all eight providers. Sign in through the provider only if needed. Ask me only for steps I must complete. No extra spending.
+
+For a check without a new login, say “use existing sessions only.” Expired profiles stay visible. A working profile covers its own workspace. The agent never changes a working default to get around an expired login.
 
 Keep the whole folder together. The agent reads the providers’ own instructions from [providers/](providers/) on demand. You only need tools, accounts and funding for the providers you use. You can read the skills offline. Checking capacity, pricing and account access still needs a live connection.
 

@@ -3,13 +3,13 @@
 </h1>
 
 <p align="center">
-  <a href="plugin.json"><img src="https://img.shields.io/badge/v0.1.0--alpha.4-6D28D9" alt="Plugin v0.1.0-alpha.4"></a>
+  <a href="docs/architecture.md#where-the-implementation-lives"><img src="https://img.shields.io/badge/v0.1.0--alpha.4-6D28D9" alt="ComputeGrid v0.1.0-alpha.4"></a>
   <a href="#install"><img src="https://img.shields.io/badge/3_agents-FFDC19" alt="3 agents"></a>
   <a href="#providers"><img src="https://img.shields.io/badge/8_providers-36DDB2" alt="8 providers"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Apache_2.0-FF7733" alt="Apache 2.0 license"></a>
 </p>
 
-**ComputeGrid helps Codex, Claude Code and Cursor CLI run experiments across your cloud accounts.**
+**ComputeGrid lets you run experiments in parallel across the compute you already have, using the AI agent you already use.**
 
 You want to try four learning rates. You have GPU hours on Kaggle, compute units on Google Colab and credits on Modal. Can you run all four trials at once without paying extra?
 
@@ -17,31 +17,17 @@ You want to try four learning rates. You have GPU hours on Kaggle, compute units
 - **Plan.** See where each trial could run, which account would pay and what has to wait.
 - **Run.** Approve a batch. Your agent runs the trials in parallel, compares results and checks that the jobs stopped.
 
-The plugin also includes guides for Hugging Face, Lightning AI, Nebius, Baseten and RunPod. [See what we verified on all eight providers](#providers).
+Your agent can also check Hugging Face, Lightning AI, Nebius, Baseten and RunPod. [See what we verified on all eight providers](#providers).
 
 ## Install
 
 You can [explore a real experiment](#live-experiment) without installing anything or signing into a cloud provider.
 
-With Git and your agent’s CLI installed, run one of the following commands.
+Choose your agent to get its one-line install command. You’ll need Git and your agent’s CLI.
 
-**Codex**
+**[Codex](docs/setup.md#codex)** · **[Claude Code](docs/setup.md#claude-code)** · **[Cursor CLI](docs/setup.md#cursor-cli)**
 
-```sh
-codex plugin marketplace add https://github.com/lokaah-ai/computegrid.git && codex plugin add computegrid@lokaah-ai
-```
-
-**Claude Code**
-
-```sh
-claude plugin install computegrid --marketplace https://github.com/lokaah-ai/computegrid.git
-```
-
-**Cursor CLI** · We verified installation on the Grok Build version of `cursor-agent`. A model usage limit interrupted the live check. Review the plugin before using `--trust`.
-
-```sh
-cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git --trust
-```
+We verified installation on all three. A model usage limit interrupted Cursor’s live check.
 
 [Setup and upgrades](docs/setup.md) · [Connect a provider](docs/setup.md#connect-a-provider) · [Tested clients](docs/setup.md#what-we-tested)
 
@@ -128,27 +114,27 @@ To continue in a new chat, give your agent the private `run.json` file.
 
 ## Providers
 
-We ran workloads on five providers. On the other three, we could only check account access.
+We ran workloads on five providers. On the other three, we could only check account access. [Connect a provider](docs/setup.md#connect-a-provider)
 
 | Provider | What we verified |
 | --- | --- |
-| <img src="docs/media/providers/kaggle.png" width="20" alt=""> [Kaggle](references/providers/kaggle/SKILL.md) | Private CPU scripts completed. We cancelled a queued T4 request. |
-| <img src="docs/media/providers/colab.png" width="20" alt=""> [Google Colab](references/providers/colab/SKILL.md) | CPU and T4 sessions completed. |
-| <img src="docs/media/providers/hf.svg" width="20" alt=""> [Hugging Face](references/providers/huggingface/SKILL.md) | CPU Basic and T4 jobs completed. |
-| <img src="docs/media/providers/modal.svg" width="20" alt=""> [Modal](references/providers/modal/SKILL.md) | CPU and T4 sandboxes completed. |
-| <img src="docs/media/providers/lightning.png" width="20" alt=""> [Lightning AI](references/providers/lightning/lightning-studios/SKILL.md) | CPU Studio worked through the editor. CLI permissions varied. |
-| <img src="docs/media/providers/nebius.png" width="20" alt=""> [Nebius](references/providers/nebius/cloud/nebius-cloud-basics/SKILL.md) | Discovery only. No AI Cloud project was available. Token Factory access is separate. |
-| <img src="docs/media/providers/baseten.png" width="20" alt=""> [Baseten](references/providers/baseten/SKILL.md) | Discovery only. We couldn’t confirm sandbox funding. |
-| <img src="docs/media/providers/runpod.png" width="20" alt=""> [RunPod](references/providers/runpod/runpod/SKILL.md) | Discovery only. The account had no prepaid balance. |
+| <img src="docs/media/providers/kaggle.png" width="20" alt=""> Kaggle | Private CPU scripts completed. We cancelled a queued T4 request. |
+| <img src="docs/media/providers/colab.png" width="20" alt=""> Google Colab | CPU and T4 sessions completed. |
+| <img src="docs/media/providers/hf.svg" width="20" alt=""> Hugging Face | CPU Basic and T4 jobs completed. |
+| <img src="docs/media/providers/modal.svg" width="20" alt=""> Modal | CPU and T4 sandboxes completed. |
+| <img src="docs/media/providers/lightning.png" width="20" alt=""> Lightning AI | CPU Studio worked through the editor. CLI permissions varied. |
+| <img src="docs/media/providers/nebius.png" width="20" alt=""> Nebius | Discovery only. No AI Cloud project was available. Token Factory access is separate. |
+| <img src="docs/media/providers/baseten.png" width="20" alt=""> Baseten | Discovery only. We couldn’t confirm sandbox funding. |
+| <img src="docs/media/providers/runpod.png" width="20" alt=""> RunPod | Discovery only. The account had no prepaid balance. |
 
 ## How it works
 
-ComputeGrid is a [single skill](skills/computegrid/SKILL.md) with three workflows. The agent uses each provider’s own tools and [versioned instructions](references/providers/versions.json). Each trial runs on one provider. There’s no ComputeGrid account or background scheduler.
+Your agent uses each provider’s own tools and sign-in. Each trial runs on one provider. ComputeGrid needs no separate account or background scheduler.
 
 | Workflow | Private record |
 | --- | --- |
-| [Discover](references/computegrid-discover/SKILL.md) | `inventory.json` records accounts, balances, capacity and unknowns. |
-| [Plan](references/computegrid-plan/SKILL.md) | `plan.json` explains each assignment and any holds. |
-| [Run](references/computegrid-run/SKILL.md) | `run.json` links trials to job IDs, outputs and shutdown checks. |
+| Discover | `inventory.json` records accounts, balances, capacity and unknowns. |
+| Plan | `plan.json` explains each assignment and any holds. |
+| Run | `run.json` links trials to job IDs, outputs and shutdown checks. |
 
 [Architecture](docs/architecture.md) · [Design principles](PHILOSOPHY.md) · [Apache 2.0 license](LICENSE) · [Provider licenses and credits](docs/credits.md)

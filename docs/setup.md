@@ -6,9 +6,39 @@
 
 Install Git and an agent CLI that can load plugins and run provider tools. ComputeGrid is public, so you can install it without a GitHub account. If the installer cannot reach the repository, try `git ls-remote https://github.com/lokaah-ai/computegrid.git HEAD` in the same terminal. Keep keys and tokens out of chat.
 
-Use [the install line for your agent](../README.md#install) once. No separate service, compiler or Node installation is required by ComputeGrid. Your agent and providers may have their own prerequisites.
+No separate service, compiler or Node installation is required by ComputeGrid. Your agent and providers may have their own prerequisites.
 
 **Upgrading from an older ComputeGrid?** Check for an earlier `computegrid` folder in `~/.agents/skills`, `~/.claude/skills` and `~/.codex/skills`. A copy that mentions `computegrid-alpha protected` points to the retired service. Cursor can also load Claude's skills. Move old ComputeGrid folders and individual workflow links outside the agent's skill directories for safekeeping. Leave unrelated skills and provider credentials alone. Start a new session after installing the plugin.
+
+## Install ComputeGrid
+
+Run the command for your agent once in a terminal.
+
+### Codex
+
+```sh
+codex plugin marketplace add https://github.com/lokaah-ai/computegrid.git && codex plugin add computegrid@lokaah-ai
+```
+
+### Claude Code
+
+```sh
+claude plugin install computegrid --marketplace https://github.com/lokaah-ai/computegrid.git
+```
+
+### Cursor CLI
+
+We verified installation on the Grok Build version of `cursor-agent`. Review the [plugin](../plugin.json) and its [skill](../skills/computegrid/SKILL.md) before using `--trust`.
+
+```sh
+cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git --trust
+```
+
+## Start using ComputeGrid
+
+Open a new chat in your project and say [Use ComputeGrid](../README.md#first-conversation). This checks your existing accounts without launching jobs.
+
+## Check or remove the installation
 
 | Client checked on macOS | Confirm the installation | Remove the plugin |
 | --- | --- | --- |

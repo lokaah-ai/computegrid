@@ -100,6 +100,14 @@ END { printf "%d predictions, %d disagreements, %d shared errors\n", NR-1, disag
 
 </details>
 
+## When is one provider faster than five?
+
+We tried to pack hundreds of unit squares into a smaller square. ComputeGrid split 15 searches across Kaggle, Google Colab, Modal, Hugging Face and Lightning AI.
+
+The searches finished **31 seconds sooner** on five providers. We still waited **104 seconds longer** for the results once we counted startup, synchronization and retrieval. For short jobs like these, we’d use Modal alone.
+
+[Explore the Squares in Squares case study and run it on your laptop](examples/squares-in-squares/README.md)
+
 ## How would you run 1,000 experiments?
 
 You can plan larger batches of independent training runs or simulations the same way. Here’s a planning example for 100 configurations with 10 random seeds each. We haven’t tested a sweep of this size.

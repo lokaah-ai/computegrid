@@ -1,0 +1,36 @@
+{
+  "modal_elapsed_s": 131.369208,
+  "shared_start_s": 144.449851,
+  "providers": {
+    "kaggle": {
+      "submit_s": 0.000533,
+      "ready_s": 9.828093,
+      "retrieved_s": 235.514848,
+      "released": true
+    },
+    "colab": {
+      "submit_s": 0.0,
+      "ready_s": 63.796482,
+      "retrieved_s": 221.021072,
+      "released": true
+    },
+    "modal": {
+      "submit_s": 0.103041,
+      "ready_s": 5.303337,
+      "retrieved_s": 212.8138,
+      "released": true
+    },
+    "huggingface": {
+      "submit_s": 0.379407,
+      "ready_s": 10.517694,
+      "retrieved_s": 217.094887,
+      "released": true
+    },
+    "lightning": {
+      "submit_s": 1.566328,
+      "ready_s": 96.515732,
+      "retrieved_s": 212.89537,
+      "released": true
+    }
+  }
+}

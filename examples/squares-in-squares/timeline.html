@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squares in Squares · ComputeGrid</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;padding:28px 4%;max-width:1170px;color:#fff4d9;background:#12131c;font:16px/1.4 system-ui}
+header {letter-spacing:2px;font-size:13px;color:#83dfd5;font-weight:700}
+h1 {letter-spacing:-.045em;font-size:clamp(28px,4.4vw,52px);margin:6px 0}
+p {color:#c3c4d5;max-width:86ch;margin:8px 0 18px}
+.line {display:grid;grid-template-columns:138px 1fr;align-items:center;gap:8px;margin:8px 0}
+.track {background:#292c3c;height:38px;border-radius:6px;position:relative}
+button {position:absolute;height:100%;color:#15121f;font:700 17px system-ui;border-radius:5px;border:none;cursor:pointer}
+button[aria-pressed=true],button:focus-visible {outline:2px solid white;outline-offset:2px}
+.ticks {display:flex;justify-content:space-between;font:14px monospace;color:#c3c4d5}
+main {display:grid;grid-template-columns:minmax(250px,355px) 1fr;gap:5%;align-items:center;margin-top:22px}
+canvas {width:100%}
+h2 {font-size:30px;letter-spacing:-.03em;margin:8px 0}
+a,strong {color:#83dfd5}
+@media(max-width:680px) {
+ body {padding:18px 14px;font-size:14px}
+ .line {grid-template-columns:96px 1fr;font-size:13px;gap:4px}
+ .ticks {font-size:11px}
+ button {font-size:12px;padding:0}
+ main {display:flex;flex-direction:column-reverse;align-items:start}
+ canvas {max-width:400px}
+ h2 {font-size:22px}
+}
+</style>
+<header>COMPUTEGRID &nbsp; / &nbsp; SQUARES IN SQUARES</header>
+<h1>15 searches across five providers</h1>
+<p>Choose a bar to see the layout. Each number counts unit squares. Bars show estimated search time in seconds from the shared start. The five searches overlapped for about 27.46 seconds across three waves.</p>
+<div id="tracks"></div>
+<div class="line"><b>Seconds</b><div class="ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span></div></div>
+<main>
+<canvas width="1000" height="1000" aria-label="Packing of unit squares"></canvas>
+<section aria-live="polite">
+<h2 id="title">Run python3 check.py and open .local/timeline.html</h2>
+<p id="info"></p>
+<strong>No search found a smaller valid layout.</strong>
+<p>Five providers finished the solver work in 74.40 seconds. Including startup, the scheduled wait and retrieval, we waited 235.51 seconds. Modal alone took 131.37 seconds end to end.</p>
+<p>Layouts 530 and 738 use public substitutes. All timings come from the original run.</p>
+<a href="../workload/credits.csv">Layout credits</a> · <a href="../results/trials.csv">Trial data</a>
+</section>
+</main>
+<script>
+const data = /*TRIALS*/[]
+const colors = ['#ffdf5a','#73ded1','#b89aff','#ff9873','#90c0ff']
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const tracks = document.querySelector('#tracks')
+const buttons = []
+function show(t, color, selected) {
+  document.querySelector('#title').textContent = t.provider + ' · ' + t.n + ' squares'
+  document.querySelector('#title').style.color = color
+  const method = t.method === 'lp' ? 'Linear programming' : 'Contact hopping'
+  const layout = t.exact ? 'Starting layout' : 'Public substitute'
+  document.querySelector('#info').textContent = method + ' ran ' + t.iterations.toLocaleString('en-US') +
+    (t.iterations === 1 ? ' iteration in ' : ' iterations in ') + t.duration.toFixed(2) +
+    ' seconds. ' + layout + ' with side length ' + t.side.toFixed(7) + '.'
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === selected))
+  let left = Infinity, bottom = Infinity
+  for (const [x,y,a] of t.points) {
+    const r = (Math.abs(Math.cos(a))+Math.abs(Math.sin(a)))/2
+    left = Math.min(left,x-r)
+    bottom = Math.min(bottom,y-r)
+  }
+  const scale = 992/t.side
+  ctx.fillStyle = '#11121b'
+  ctx.fillRect(0,0,1000,1000)
+  ctx.lineWidth = 3
+  ctx.strokeStyle = '#9fadc1'
+  ctx.strokeRect(2,2,996,996)
+  for (const [x,y,a] of t.points) {
+    ctx.save()
+    ctx.translate(4+(x-left)*scale,996-(y-bottom)*scale)
+    ctx.rotate(-a)
+    ctx.fillStyle = Math.abs(Math.sin(2*a)) > .025 ? color : '#52647d'
+    ctx.fillRect(-scale/2+1,-scale/2+1,scale-2,scale-2)
+    ctx.restore()
+  }
+}
+for (const [i,provider] of [...new Set(data.map(t => t.provider))].entries()) {
+  const line = document.createElement('div')
+  line.className = 'line'
+  const label = document.createElement('b')
+  label.textContent = provider
+  const track = document.createElement('div')
+  track.className = 'track'
+  line.append(label,track)
+  tracks.append(line)
+  for (const t of data.filter(t => t.provider === provider)) {
+    const b = document.createElement('button')
+    b.textContent = t.n
+    b.setAttribute('aria-label',provider + ', ' + t.n + ' squares')
+    b.style.left = t.start/80*100 + '%'
+    b.style.width = t.duration/80*100 + '%'
+    b.style.background = colors[i]
+    b.onclick = () => show(t,colors[i],b)
+    track.append(b)
+    buttons.push(b)
+  }
+}
+if (buttons.length) buttons[1].click()
+</script>
+</html>

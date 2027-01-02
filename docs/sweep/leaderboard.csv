@@ -1,0 +1,13 @@
+rank,trial,max_depth,max_features,correct,total,accuracy_pct,parallel_provider,parallel_trial_seconds,sequential_trial_seconds
+1,9,12,16,3518,3594,97.89,Modal,12.775,23.023
+2,12,unlimited,16,3517,3594,97.86,Hugging Face,25.352,22.793
+3,7,12,4,3514,3594,97.77,Modal,6.677,12.564
+4,10,unlimited,4,3511,3594,97.69,Hugging Face,13.265,12.981
+5,11,unlimited,8,3507,3594,97.58,Modal,8.723,15.623
+6,8,12,8,3505,3594,97.52,Hugging Face,16.63,16.137
+7,6,8,16,3495,3594,97.25,Modal,11.774,20.94
+8,5,8,8,3493,3594,97.19,Hugging Face,14.49,14.378
+9,4,8,4,3489,3594,97.08,Modal,6.125,11.167
+10,1,5,4,3405,3594,94.74,Hugging Face,8.727,8.758
+11,2,5,8,3388,3594,94.27,Modal,6.24,11.059
+12,3,5,16,3367,3594,93.68,Hugging Face,17.017,14.96

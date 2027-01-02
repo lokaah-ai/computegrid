@@ -1,0 +1,338 @@
+{
+  "date_utc": "2027-01-02",
+  "sequential_s": 207.391067,
+  "parallel_s": 129.742979,
+  "saved_s": 77.648088,
+  "saved_percent": 37.4404,
+  "predictions_compared": 43128,
+  "differences": 0,
+  "workers": {
+    "serial": {
+      "provider": "Hugging Face",
+      "submit_s": 0.0,
+      "retrieved_s": 207.391067,
+      "environment": {
+        "event": "environment",
+        "python": "3.11.18",
+        "numpy": "1.26.4",
+        "sklearn": "1.6.1",
+        "scipy": "1.13.1",
+        "data": "b3bbfd2763e523277101a280bf5bfa2ab8853d79c4663528f165e79255bbb481",
+        "program": "b7fce1949e791f7cce66475029455818b96c11ed355284f49fadc511084f5cf9",
+        "folds": "43f1cc44f8b077410a41b051cab33c7928b2fdfaa2bb3ebb44bc9e96f0fa5af6"
+      },
+      "final_state": "COMPLETED",
+      "trials": [
+        {
+          "trial": 1,
+          "depth": 5,
+          "features": 4,
+          "trees": 400,
+          "correct": 3405,
+          "total": 3594,
+          "prediction_hash": "9311a5e6cbeb0759b3aeb4f3850716f21fdedf91ab0caacd78505e90f4f9e301",
+          "start_s": 20.0598,
+          "finish_s": 28.817496
+        },
+        {
+          "trial": 2,
+          "depth": 5,
+          "features": 8,
+          "trees": 400,
+          "correct": 3388,
+          "total": 3594,
+          "prediction_hash": "e231efcd045a747912511698daf2f6019fab301df509fa7c9d9faef1b6ba5aba",
+          "start_s": 28.818594,
+          "finish_s": 39.877811
+        },
+        {
+          "trial": 3,
+          "depth": 5,
+          "features": 16,
+          "trees": 400,
+          "correct": 3367,
+          "total": 3594,
+          "prediction_hash": "eb2712d1c70d8e177206480afb9594e1dcc0de0ac8d961a2cd88796225a39cdf",
+          "start_s": 39.879416,
+          "finish_s": 54.839323
+        },
+        {
+          "trial": 4,
+          "depth": 8,
+          "features": 4,
+          "trees": 400,
+          "correct": 3489,
+          "total": 3594,
+          "prediction_hash": "acdd0fdf364234ea5af63d71b83ad7d948625cebfeac9aabd5cf472582c7c024",
+          "start_s": 54.840202,
+          "finish_s": 66.007384
+        },
+        {
+          "trial": 5,
+          "depth": 8,
+          "features": 8,
+          "trees": 400,
+          "correct": 3493,
+          "total": 3594,
+          "prediction_hash": "cb4913d79dd74385be6ee764b387905cd746c86e80ac1ac1b6880e161266ccde",
+          "start_s": 66.009039,
+          "finish_s": 80.387102
+        },
+        {
+          "trial": 6,
+          "depth": 8,
+          "features": 16,
+          "trees": 400,
+          "correct": 3495,
+          "total": 3594,
+          "prediction_hash": "3f80ddc396bd2f3201f95f3117e2a67cad0fe28b952701fe8acab1f8c88ede18",
+          "start_s": 80.388628,
+          "finish_s": 101.32881
+        },
+        {
+          "trial": 7,
+          "depth": 12,
+          "features": 4,
+          "trees": 400,
+          "correct": 3514,
+          "total": 3594,
+          "prediction_hash": "cac923ad7de05597be733c53310467a3ccf550997995199e2a931a57d75f1d2d",
+          "start_s": 101.32991,
+          "finish_s": 113.894042
+        },
+        {
+          "trial": 8,
+          "depth": 12,
+          "features": 8,
+          "trees": 400,
+          "correct": 3505,
+          "total": 3594,
+          "prediction_hash": "c72a285b63b2992df9ff6c02ff15e6356f3096209cffa52c5bad0c706705c6d7",
+          "start_s": 113.895399,
+          "finish_s": 130.032743
+        },
+        {
+          "trial": 9,
+          "depth": 12,
+          "features": 16,
+          "trees": 400,
+          "correct": 3518,
+          "total": 3594,
+          "prediction_hash": "f561e6c57d25142e18eded015165aed169f161006258625f9afe49db54a8f898",
+          "start_s": 130.034763,
+          "finish_s": 153.057625
+        },
+        {
+          "trial": 10,
+          "depth": null,
+          "features": 4,
+          "trees": 400,
+          "correct": 3511,
+          "total": 3594,
+          "prediction_hash": "f83aabea4b699d8d15393175ead16d80ff16917dd23f8daa86469ed9dbc6a595",
+          "start_s": 153.05828,
+          "finish_s": 166.03892
+        },
+        {
+          "trial": 11,
+          "depth": null,
+          "features": 8,
+          "trees": 400,
+          "correct": 3507,
+          "total": 3594,
+          "prediction_hash": "924a8a22c1f9f319788a84e1f508ff33aa54bdad05a49029df003647b943cae4",
+          "start_s": 166.041311,
+          "finish_s": 181.664383
+        },
+        {
+          "trial": 12,
+          "depth": null,
+          "features": 16,
+          "trees": 400,
+          "correct": 3517,
+          "total": 3594,
+          "prediction_hash": "637700a6c04d208d7ea1076af744cde49991ecc99376deebd3e4f9614f31bafd",
+          "start_s": 181.665963,
+          "finish_s": 204.458804
+        }
+      ]
+    },
+    "hf": {
+      "provider": "Hugging Face",
+      "submit_s": 0.0,
+      "retrieved_s": 129.742979,
+      "environment": {
+        "event": "environment",
+        "python": "3.11.18",
+        "numpy": "1.26.4",
+        "sklearn": "1.6.1",
+        "scipy": "1.13.1",
+        "data": "b3bbfd2763e523277101a280bf5bfa2ab8853d79c4663528f165e79255bbb481",
+        "program": "b7fce1949e791f7cce66475029455818b96c11ed355284f49fadc511084f5cf9",
+        "folds": "43f1cc44f8b077410a41b051cab33c7928b2fdfaa2bb3ebb44bc9e96f0fa5af6"
+      },
+      "final_state": "COMPLETED",
+      "trials": [
+        {
+          "trial": 1,
+          "depth": 5,
+          "features": 4,
+          "trees": 400,
+          "correct": 3405,
+          "total": 3594,
+          "prediction_hash": "9311a5e6cbeb0759b3aeb4f3850716f21fdedf91ab0caacd78505e90f4f9e301",
+          "start_s": 27.001776,
+          "finish_s": 35.728583
+        },
+        {
+          "trial": 3,
+          "depth": 5,
+          "features": 16,
+          "trees": 400,
+          "correct": 3367,
+          "total": 3594,
+          "prediction_hash": "eb2712d1c70d8e177206480afb9594e1dcc0de0ac8d961a2cd88796225a39cdf",
+          "start_s": 35.730271,
+          "finish_s": 52.747062
+        },
+        {
+          "trial": 5,
+          "depth": 8,
+          "features": 8,
+          "trees": 400,
+          "correct": 3493,
+          "total": 3594,
+          "prediction_hash": "cb4913d79dd74385be6ee764b387905cd746c86e80ac1ac1b6880e161266ccde",
+          "start_s": 52.748566,
+          "finish_s": 67.238196
+        },
+        {
+          "trial": 8,
+          "depth": 12,
+          "features": 8,
+          "trees": 400,
+          "correct": 3505,
+          "total": 3594,
+          "prediction_hash": "c72a285b63b2992df9ff6c02ff15e6356f3096209cffa52c5bad0c706705c6d7",
+          "start_s": 67.239623,
+          "finish_s": 83.869632
+        },
+        {
+          "trial": 10,
+          "depth": null,
+          "features": 4,
+          "trees": 400,
+          "correct": 3511,
+          "total": 3594,
+          "prediction_hash": "f83aabea4b699d8d15393175ead16d80ff16917dd23f8daa86469ed9dbc6a595",
+          "start_s": 83.870985,
+          "finish_s": 97.136011
+        },
+        {
+          "trial": 12,
+          "depth": null,
+          "features": 16,
+          "trees": 400,
+          "correct": 3517,
+          "total": 3594,
+          "prediction_hash": "637700a6c04d208d7ea1076af744cde49991ecc99376deebd3e4f9614f31bafd",
+          "start_s": 97.137747,
+          "finish_s": 122.489849
+        }
+      ]
+    },
+    "modal": {
+      "provider": "Modal",
+      "submit_s": 0.027821,
+      "retrieved_s": 64.671784,
+      "environment": {
+        "event": "environment",
+        "python": "3.11.18",
+        "numpy": "1.26.4",
+        "sklearn": "1.6.1",
+        "scipy": "1.13.1",
+        "data": "b3bbfd2763e523277101a280bf5bfa2ab8853d79c4663528f165e79255bbb481",
+        "program": "b7fce1949e791f7cce66475029455818b96c11ed355284f49fadc511084f5cf9",
+        "folds": "43f1cc44f8b077410a41b051cab33c7928b2fdfaa2bb3ebb44bc9e96f0fa5af6"
+      },
+      "final_state": "sandbox exited 0, app stopped",
+      "trials": [
+        {
+          "trial": 2,
+          "depth": 5,
+          "features": 8,
+          "trees": 400,
+          "correct": 3388,
+          "total": 3594,
+          "prediction_hash": "e231efcd045a747912511698daf2f6019fab301df509fa7c9d9faef1b6ba5aba",
+          "start_s": 10.056945,
+          "finish_s": 16.296966
+        },
+        {
+          "trial": 4,
+          "depth": 8,
+          "features": 4,
+          "trees": 400,
+          "correct": 3489,
+          "total": 3594,
+          "prediction_hash": "acdd0fdf364234ea5af63d71b83ad7d948625cebfeac9aabd5cf472582c7c024",
+          "start_s": 16.300108,
+          "finish_s": 22.425449
+        },
+        {
+          "trial": 6,
+          "depth": 8,
+          "features": 16,
+          "trees": 400,
+          "correct": 3495,
+          "total": 3594,
+          "prediction_hash": "3f80ddc396bd2f3201f95f3117e2a67cad0fe28b952701fe8acab1f8c88ede18",
+          "start_s": 22.427471,
+          "finish_s": 34.201794
+        },
+        {
+          "trial": 7,
+          "depth": 12,
+          "features": 4,
+          "trees": 400,
+          "correct": 3514,
+          "total": 3594,
+          "prediction_hash": "cac923ad7de05597be733c53310467a3ccf550997995199e2a931a57d75f1d2d",
+          "start_s": 34.202567,
+          "finish_s": 40.87998
+        },
+        {
+          "trial": 9,
+          "depth": 12,
+          "features": 16,
+          "trees": 400,
+          "correct": 3518,
+          "total": 3594,
+          "prediction_hash": "f561e6c57d25142e18eded015165aed169f161006258625f9afe49db54a8f898",
+          "start_s": 40.880834,
+          "finish_s": 53.655356
+        },
+        {
+          "trial": 11,
+          "depth": null,
+          "features": 8,
+          "trees": 400,
+          "correct": 3507,
+          "total": 3594,
+          "prediction_hash": "924a8a22c1f9f319788a84e1f508ff33aa54bdad05a49029df003647b943cae4",
+          "start_s": 53.656542,
+          "finish_s": 62.379902
+        }
+      ]
+    }
+  },
+  "trial_overlap_s": 35.372121,
+  "winner": 9,
+  "usage": {
+    "hf_grant_decrease_usd": 0.001336,
+    "modal_app_metered_usd": 0.00285408,
+    "modal_workspace_billed_usd": 0,
+    "extra_charges_observed_usd": 0,
+    "checked_at_utc": "2027-01-02T11:00:09Z"
+  }
+}

@@ -69,34 +69,36 @@ If your project has a training script, try planning the four trials from the ope
 
 ## Live experiment
 
-We ran the same handwritten digit classifier on a Hugging Face CPU and a Modal T4 GPU. Both got **253 of 297** digits right. Did they make the same mistakes?
+**12 experiments finished 77.65 seconds sooner using two cloud accounts we already had.**
 
-[![Replay of two classifier processes running in parallel on Hugging Face and Modal.](docs/media/replay.gif)](docs/experiment/README.md)
+> Use ComputeGrid to find the best of 12 random forest settings for reading handwritten digits. Use only my existing credits. Compare the results and check that everything stopped.
 
-**Yes.** The two machines agreed on all 297 predictions, including the same 44 mistakes. In the [first row of the results](docs/experiment/predictions.csv), both machines read a 1 as a 9.
+We timed all 12 trials on one Hugging Face CPU worker. Then we ran the same trials again, six on Hugging Face and six on Modal in parallel.
 
-The two processes overlapped for about 2.18 seconds according to the hosts’ clocks. Both jobs stopped, and we observed $0 in extra charges after credits. The [experiment notes](docs/experiment/README.md) explain the timing and billing limits.
+[![Replay of 12 trials split across two CPU workers. The wait fell from 207.39 to 129.74 seconds, with trial 9 winning both runs.](docs/media/sweep.gif)](docs/sweep/README.md)
+
+| From submission to the last result | Time |
+| --- | ---: |
+| Hugging Face alone | 207.39 s |
+| Hugging Face and Modal together | 129.74 s |
+| **Time saved in this run** | **77.65 s (37.4%)** |
+
+**Trial 9 won by one correct prediction** with 97.89% validation accuracy. All 43,128 predictions matched between runs. Both workers stopped and we observed **$0 in extra charges** after credits.
+
+[See all 12 scores](docs/sweep/leaderboard.csv) · [Check the timing and costs](docs/sweep/README.md) · [Watch the replay with playback controls](docs/media/sweep.mp4)
+
+### What you see in Codex
+
+We opened a fresh Codex session and asked ComputeGrid to review the [saved results](docs/sweep/README.md#check-the-numbers-offline). It read the local files without contacting either compute provider or starting another job.
+
+[![Prompt and answer from the Codex terminal. Trial 9 won with 97.89% validation accuracy. The two workers saved 77.65 seconds and we observed no extra charges.](docs/media/codex-review.png)](docs/media/codex-review.gif)
 
 <details>
-<summary><strong>Check all 297 predictions yourself</strong></summary>
+<summary>Watch the full terminal session</summary>
 
-Give your agent [predictions.csv](docs/experiment/predictions.csv) and [results.json](docs/experiment/results.json), or use the local command below.
+The image above pairs the original prompt with the final answer. This recording includes the commands Codex ran in between. The 18 seconds shown here measure the review of the saved files.
 
-> Review these files offline. Count disagreements, list the first five shared mistakes and calculate the overlap from the timestamps. Don’t contact any provider.
-
-The first five errors have test indices 0, 8, 11, 14 and 22. To check the totals yourself, run this command from the root of a local clone.
-
-```sh
-awk -F, 'NR > 1 {
-  if ($3 != $4) disagreements++
-  if ($3 == $4 && $3 != $2) shared_errors++
-}
-END { printf "%d predictions, %d disagreements, %d shared errors\n", NR-1, disagreements, shared_errors }' docs/experiment/predictions.csv
-```
-
-```text
-297 predictions, 0 disagreements, 44 shared errors
-```
+![Codex uses ComputeGrid to review the 12 saved trials and report the winner, elapsed time and credit usage.](docs/media/codex-review.gif)
 
 </details>
 

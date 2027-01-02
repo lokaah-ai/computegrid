@@ -31,10 +31,10 @@ codex plugin marketplace add https://github.com/lokaah-ai/computegrid.git && cod
 claude plugin install computegrid --marketplace https://github.com/lokaah-ai/computegrid.git
 ```
 
-**Cursor CLI** on installations where `cursor-agent` provides Grok Build. Review the repository and confirm trust when prompted.
+**Cursor CLI** on installations where `cursor-agent` provides Grok Build. Review the repository first. The required `--trust` flag lets this client load the plugin.
 
 ```sh
-cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git
+cursor-agent plugin install https://github.com/lokaah-ai/computegrid.git --trust
 ```
 
 ## First conversation

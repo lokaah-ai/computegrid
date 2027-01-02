@@ -8,7 +8,7 @@ Use an agent CLI that can load a local plugin and run provider tools. The privat
 
 Use [the install line for your agent](../README.md#install) once. No separate service, compiler or Node installation is required by ComputeGrid. Your agent and providers may have their own prerequisites.
 
-**Upgrading from the standalone skill?** If you previously ran `npx skills add`, first check where your agent finds `computegrid`. Move that earlier copy and any individual workflow links outside the agent's skill folders for safekeeping. Leave unrelated skills and provider credentials alone. Start a new session after installing the plugin.
+**Upgrading from an older ComputeGrid?** Check for an earlier `computegrid` folder in `~/.agents/skills`, `~/.claude/skills` and `~/.codex/skills`. A copy that mentions `computegrid-alpha protected` points to the retired service. Cursor can also load Claude's skills. Move old ComputeGrid folders and individual workflow links outside the agent's skill directories for safekeeping. Leave unrelated skills and provider credentials alone. Start a new session after installing the plugin.
 
 | Client checked on macOS | Confirm the installation | Remove the plugin |
 | --- | --- | --- |
@@ -17,6 +17,18 @@ Use [the install line for your agent](../README.md#install) once. No separate se
 | Cursor CLI reporting Grok Build 2.0.15 | `cursor-agent plugin details computegrid` | `cursor-agent plugin uninstall computegrid` |
 
 Each installation should expose one ComputeGrid skill. A client may qualify its name as `computegrid:computegrid`. If your CLI has no plugin command, check its version and plugin support. Removing a plugin does not stop jobs.
+
+## What we tested
+
+All three install lines worked from a clean home with private Git access. Each client loaded a single ComputeGrid skill. We then asked each agent to retrieve the CPU logs from [the live experiment](experiment/README.md) and compare them with the saved GPU output.
+
+| Agent | Result |
+| --- | --- |
+| Codex | Fetched the Hugging Face logs and confirmed all 297 predictions and targets matched. |
+| Claude Code | Independently retrieved the logs and confirmed the same result. |
+| Cursor CLI | Found the installed skill. The model hit a usage limit before it could read the files. Live execution remains unverified. |
+
+We ran the experiment once. The agents checked its results without submitting more jobs. A model usage limit and a cloud provider balance are separate. Installing the plugin does not include either.
 
 ## Connect a provider
 

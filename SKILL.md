@@ -1,6 +1,6 @@
 ---
 name: computegrid-cloud
-description: Discover available compute, plan, run, resume and verify independent trials across Kaggle, Colab, Hugging Face, Modal, Nebius, Lightning AI, Baseten and RunPod. Use the bundled provider skills for each account.
+description: Plan, run, resume and verify independent trials across Kaggle, Colab, Hugging Face, Modal, Nebius, Lightning AI, Baseten and RunPod. Use computegrid-discover for a read-only inventory.
 ---
 
 # ComputeGrid Cloud
@@ -9,10 +9,12 @@ Run trials through each provider’s own tools. Use the local machine only for c
 
 ## Start with the result
 
+For an inventory, follow [computegrid-discover](computegrid-discover/SKILL.md) and stop after the report. No workload is needed.
+
 Agree on inputs, hardware, outputs and the metric. Decide what makes trials comparable. Verify each input before starting work that depends on it.
 
 - **For a review of saved evidence**, use only the note and saved outputs. Skip provider checks. Report the last observation time and any unknowns.
-- **For a plan or inventory**, use read-only checks. Report eligible providers, unknowns and proposed assignments. Stop before uploading or allocating resources.
+- **For a plan**, use [discovery](computegrid-discover/SKILL.md) to check eligible accounts. Report unknowns and proposed assignments. Stop before uploading or allocating resources.
 - **Before running**, check permission for the programs, files, destinations, hardware and spending. Check who can see the inputs, logs and results. Keep them private unless sharing was authorized. Reuse existing authorization. Keep the workload unchanged.
 - **To resume or stop**, read the note and inspect the original runs without resubmitting. Stop only authorized resources.
 

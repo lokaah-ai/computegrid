@@ -1,16 +1,18 @@
 # ComputeGrid Cloud
 
-One agent skill for running independent experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal, Nebius, Lightning AI, Baseten and RunPod.
+Discover compute and run independent experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal, Nebius, Lightning AI, Baseten and RunPod.
 
 Give the agent a question, a trusted workload and a spending limit. It uses your existing provider sign-ins and saves a private note with the results and any resources still running.
 
-[Read the skill](SKILL.md) · [Provider versions](providers/versions.json) · [Why it works this way](PHILOSOPHY.md)
+[Discover accounts](computegrid-discover/SKILL.md) · [Run experiments](SKILL.md) · [Provider versions](providers/versions.json) · [Why it works this way](PHILOSOPHY.md)
 
-## Try it without installing the skill
+## Discover compute
 
-Open this folder with your coding agent. Start with a plan.
+Open this folder with your coding agent. You can try discovery without installing a skill.
 
-> Read SKILL.md. Which providers can I use with my existing accounts? Check hardware, costs and limits. Report anything you can’t verify. Don’t sign me in, upload files or launch jobs.
+> Read computegrid-discover/SKILL.md. Check all eight providers in parallel. Include every visible account, organization, credit and quota. Show what I can use without extra spending.
+
+The agent returns one table and saves a private `inventory.json` and `REPORT.md`. A visible organization balance may require separate permission to run jobs. Discovery uses existing sign-ins and stops before allocation.
 
 Keep the whole folder together. The agent reads the providers’ own instructions from [providers/](providers/) on demand. You only need tools, accounts and funding for the providers you use. You can read the skills offline. Checking capacity, pricing and account access still needs a live connection.
 
@@ -18,17 +20,26 @@ On Nebius, use [Token Factory](providers/nebius/token-factory/SKILL.md) for host
 
 ## Use it in other projects
 
-For [Codex](https://developers.openai.com/codex/skills/), run this once from the repository root. The link follows edits to this checkout. It leaves an existing installation alone.
+For [Codex](https://developers.openai.com/codex/skills/), link the skills from the repository root. For discovery alone, run the first block. These links follow local edits and leave existing installations alone.
 
 ```sh
-dest="$HOME/.agents/skills/computegrid-cloud"
-grep -qx 'name: computegrid-cloud' SKILL.md &&
-  mkdir -p "$HOME/.agents/skills" &&
-  test ! -e "$dest" && test ! -L "$dest" &&
-  ln -s "$PWD" "$dest"
+skills="$HOME/.agents/skills"
+mkdir -p "$skills"
+test -f computegrid-discover/SKILL.md &&
+  test ! -e "$skills/computegrid-discover" && test ! -L "$skills/computegrid-discover" &&
+  ln -s "$PWD/computegrid-discover" "$skills/computegrid-discover"
 ```
 
-Open a fresh session in your workload folder. Name `$computegrid-cloud` directly. To uninstall, remove only the link you created.
+To add the experiment skill, run this block too.
+
+```sh
+skills="$HOME/.agents/skills"
+grep -qx 'name: computegrid-cloud' SKILL.md &&
+  test ! -e "$skills/computegrid-cloud" && test ! -L "$skills/computegrid-cloud" &&
+  ln -s "$PWD" "$skills/computegrid-cloud"
+```
+
+In a fresh session, ask `$computegrid-discover` for a live inventory. Use `$computegrid-cloud` for experiments. To uninstall, remove only the link you created.
 
 ## Maintain provider versions
 
@@ -51,6 +62,8 @@ Later, give the agent the saved note and outputs.
 > Use $computegrid-cloud to review this study from saved files only. Recheck the scores. Tell me when each resource was last checked and what remains unknown.
 
 ## What we verified
+
+Live discovery checked all eight providers in parallel without starting a workload. It found both personal and organization balances on Hugging Face. A second Modal profile remained accessible when the default login expired. Some providers exposed usage without a remaining balance.
 
 A Kaggle CPU and a Colab Tesla T4 ran the same handwritten digit classifier. Both got 253 of 297 images right and made the same 44 mistakes. A second agent repeated the live comparison and confirmed both runs ended.
 

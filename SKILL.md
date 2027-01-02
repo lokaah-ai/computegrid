@@ -1,6 +1,6 @@
 ---
 name: computegrid-cloud
-description: Plan, run, resume or compare cloud experiments across Kaggle, Google Colab, Hugging Face Jobs and Modal. Use for mixed CPU and GPU trials, checking available credits or verifying results across providers. Prefer the provider’s own skill for single-provider work.
+description: Plan, run, resume or compare cloud experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal and Nebius. Use for CPU and GPU jobs, Nebius Token Factory inference, checking credits or verifying results across providers. Prefer the provider’s own skill for single-provider work.
 ---
 
 # ComputeGrid Cloud
@@ -18,7 +18,7 @@ Agree on inputs, hardware, outputs and the metric. Decide what makes trials comp
 
 ## Ask each provider what it can do
 
-Read the provider’s skill below or through its CLI. Check local help for version differences. Reuse the provider’s sign-in. Never read, copy or request credentials. Skip expired or missing access and say why.
+Read the provider’s linked skill or guide. Check local help for version differences. Reuse the provider’s sign-in. Never read, copy or request credentials. Skip expired or missing access and say why.
 
 | Provider | Check before choosing | Keep for verification |
 | --- | --- | --- |
@@ -26,10 +26,14 @@ Read the provider’s skill below or through its CLI. Check local help for versi
 | [Colab](https://github.com/googlecolab/google-colab-cli/blob/main/skills/colab-operator/SKILL.md) | Follow `colab skill`. Use a study-specific `--config` so listing sessions leaves other local records alone. Check [plan limits](https://research.google.com/colaboratory/faq.html?hl=en), available compute units and active sessions. | Unique session name and endpoint when available. Capture one-shot output or download files before stopping a retained session. Confirm release. |
 | [Hugging Face Jobs](https://github.com/huggingface/skills/blob/main/skills/hf-cli/SKILL.md) | Read `hf skills preview`. Check the paying namespace, [billing mode](https://huggingface.co/docs/hub/en/billing), hardware price and timeouts. Plan where results will persist. | Unique job label, job ID and output location. Check terminal status and inspect the actual saved result. |
 | [Modal](https://modal.com/docs/cli/latest/skills) | Read `modal skills show`. Check workspace, environment, resources and billing limits. | App and call ID or sandbox ID. Use a unique name or tag when supported. Verify the result and check for resources still running. |
+| [Nebius Serverless Jobs](https://github.com/nebius/skills/blob/main/skills/nebius-serverless-jobs/SKILL.md) | For CPU or GPU containers, verify the `nebius` CLI profile, AI Cloud project, quota and job funding independently of Token Factory. Follow the provider’s dry run, timeout, cost and confirmation steps. | Project, job name, job ID and artifact location. Check terminal state and retrieve the output. |
+| [Nebius Token Factory](https://docs.tokenfactory.nebius.com/ai-models-inference/playground) | For hosted model inference, use the signed-in Playground or a configured [API client](https://docs.tokenfactory.nebius.com/quickstart). Check the project, [billing](https://docs.tokenfactory.nebius.com/other-capabilities/billing-new) and token prices. Limit requests and output tokens. | Save the model ID, settings, prompt hash, response and any request ID and token counts returned. Verify the answer against the metric. |
 
-For **no extra spend**, verify coverage for compute and storage. Skip the provider if overages or automatic purchases are possible or unclear. A credit balance alone is insufficient. Never change billing.
+For **no extra spend**, verify coverage for the chosen service, including storage and tokens. Skip the route if overages or automatic purchases are possible or unclear. A credit balance alone is insufficient. Never change billing.
 
 ## Run and verify
+
+For hosted inference, send only approved inputs, disable automatic retries and save the response immediately. A missing reply means unknown usage. Do not resend. Compare model outputs separately from hardware benchmarks. Job lifecycle checks below apply only to jobs.
 
 1. Choose the smallest set that meets the request. Keep hardware fixed. Set a runtime limit and plan for queue time separately.
 2. Before submission, save a private note outside the source tree. Include provider, account, unique label, program and input hashes, arguments, limits and expected output. Use the label remotely if possible. Save the returned ID immediately. Omit secrets.

@@ -1,6 +1,6 @@
 # ComputeGrid Cloud
 
-One agent skill for comparing experiments across Kaggle, Google Colab, Hugging Face Jobs and Modal.
+One agent skill for comparing experiments across Kaggle, Google Colab, Hugging Face Jobs, Modal and Nebius.
 
 Give the agent a question, a trusted workload and a spending limit. It uses your existing provider sign-ins and saves a private note with the results and any resources still running.
 
@@ -13,6 +13,8 @@ Open this folder with your coding agent. Start with a plan.
 > Read SKILL.md. Which providers can I use with my existing accounts? Check hardware, costs and limits. Report anything you can’t verify. Don’t sign me in, upload files or launch jobs.
 
 You only need tools and accounts for the providers you choose. The skill links to each provider’s instructions.
+
+On Nebius, use [Token Factory](https://docs.tokenfactory.nebius.com/ai-models-inference/playground) for hosted model calls and [Serverless Jobs](https://github.com/nebius/skills/blob/main/skills/nebius-serverless-jobs/SKILL.md) for CPU or GPU containers. Check funding for each separately. A Token Factory balance alone cannot establish that a GPU job is covered.
 
 ## Use it in other projects
 
